@@ -1,4 +1,4 @@
-import type { DeepReadonly } from "@moontalk/types"
+import type { DeepReadonly } from "@cutticat/types"
 import type { Node } from "./syntax/types.js"
 
 /**

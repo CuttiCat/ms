@@ -1,4 +1,4 @@
-import type { DeepReadonly, FullyUndefinable } from "@moontalk/types"
+import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
 import { defaultFormatterRegistry, type FormatterRegistry } from "./formatting/registry.js"
 import { parse } from "./parsing/parsing.js"
 

@@ -1,4 +1,4 @@
-import type { DeepReadonly } from "@moontalk/types"
+import type { DeepReadonly } from "@cutticat/types"
 import type { Token } from "../lexis/types.js"
 import type { DurationNode, ExprNode, Node } from "./types.js"
 

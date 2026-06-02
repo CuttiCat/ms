@@ -30,7 +30,7 @@ import { createMs } from "./factory.js"
  *
  * @example
  * ```typescript
- * import { ms } from "@moontalk/ms"
+ * import { ms } from "@cutticat/ms"
  *
  * // Парсинг строк в миллисекунды
  * ms("10h + 5min") // 36300000
