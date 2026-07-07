@@ -3,13 +3,14 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "CuttiCat library for parsing and formatting durations",
   "author": "Maksim Victorovich Fomin",
   "repository": {
     "type": "git",
-    "url": "git+https://gitflic.ru/project/cutticat-npm/ms.git"
+    "url": "https://gitflic.ru/project/cutticat-npm/ms"
   },
+  "homepage": "https://cutticat.com",
   "keywords": [
     "duration",
     "time",
