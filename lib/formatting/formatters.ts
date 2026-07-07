@@ -1,13 +1,13 @@
 import { intervals } from "../parsing/lexis/intervals.js"
 
 /**
- * Форматирует миллисекунды в короткий строковый формат.
+ * Formats milliseconds into a short string format.
  *
- * Использует короткие названия интервалов, разделенные пробелами.
- * Показывает только ненулевые компоненты в порядке от больших к меньшим.
+ * Uses short interval names separated by spaces.
+ * Shows only non-zero components in order from largest to smallest.
  *
- * @param ms - Количество миллисекунд для форматирования
- * @returns Строка в формате "1y 1d 1h 2m 3s" или "0ms" если значение равно нулю
+ * @param ms - Number of milliseconds to format
+ * @returns String in the format "1y 1d 1h 2m 3s", or "0ms" if the value is zero
  *
  * @example
  * ```typescript
@@ -31,7 +31,7 @@ export function formatShort(ms: number): string {
 
   const parts: string[] = []
 
-  // Порядок важен: от больших к меньшим
+  // Order matters: from largest to smallest
   const intervalOrder: Array<keyof typeof intervals> = [
     "years",
     "months",
@@ -48,7 +48,7 @@ export function formatShort(ms: number): string {
     const count = Math.floor(remaining / interval.multiplier)
 
     if (count > 0) {
-      // Используем первое короткое название из массива
+      // Use the first short name from the array
       const shortName = interval.names[0]!
       parts.push(`${count}${shortName}`)
       remaining %= interval.multiplier
@@ -62,14 +62,14 @@ export function formatShort(ms: number): string {
 }
 
 /**
- * Форматирует миллисекунды в длинный строковый формат.
+ * Formats milliseconds into a long string format.
  *
- * Использует полные названия интервалов, разделенные пробелами.
- * Показывает только ненулевые компоненты в порядке от больших к меньшим.
- * Использует правильные формы множественного числа.
+ * Uses full interval names separated by spaces.
+ * Shows only non-zero components in order from largest to smallest.
+ * Uses correct singular/plural forms.
  *
- * @param ms - Количество миллисекунд для форматирования
- * @returns Строка в формате "1 year 1 day 1 hour 2 minutes 3 seconds" или "0 milliseconds" если значение равно нулю
+ * @param ms - Number of milliseconds to format
+ * @returns String in the format "1 year 1 day 1 hour 2 minutes 3 seconds", or "0 milliseconds" if the value is zero
  *
  * @example
  * ```typescript
@@ -93,7 +93,7 @@ export function formatLong(ms: number): string {
 
   const parts: string[] = []
 
-  // Порядок важен: от больших к меньшим
+  // Order matters: from largest to smallest
   const intervalOrder: Array<keyof typeof intervals> = [
     "years",
     "months",
@@ -110,13 +110,13 @@ export function formatLong(ms: number): string {
     const count = Math.floor(remaining / interval.multiplier)
 
     if (count > 0) {
-      // Определяем правильную форму: единственное или множественное число
+      // Determine the correct form: singular or plural
       let form: string
 
       if (count === 1) {
-        // Для единственного числа используем предпоследнюю форму из массива
-        // Обычно это полная форма единственного числа (например, "hour" в ["h", "hr", "hrs", "hour", "hours"])
-        // Если предпоследней нет, используем последнюю без 's' или первую форму
+        // For singular, use the second-to-last form from the array
+        // Usually the full singular form (e.g. "hour" in ["h", "hr", "hrs", "hour", "hours"])
+        // If there is no second-to-last, use the last without 's' or the first form
         if (interval.names.length >= 2) {
           const candidate = interval.names[interval.names.length - 2]!
           form = candidate.endsWith("s")
@@ -126,7 +126,7 @@ export function formatLong(ms: number): string {
           form = interval.names[0]!
         }
       } else {
-        // Для множественного числа используем последнюю форму (обычно с 's')
+        // For plural, use the last form (usually with 's')
         const fullName = interval.names[interval.names.length - 1]!
         form = fullName.endsWith("s") ? fullName : `${fullName}s`
       }
@@ -143,14 +143,14 @@ export function formatLong(ms: number): string {
 }
 
 /**
- * Форматирует миллисекунды в формат ISO 8601 Duration.
+ * Formats milliseconds into ISO 8601 Duration format.
  *
- * Использует стандарт ISO 8601 для представления длительности:
- * P[n]Y[n]M[n]DT[n]H[n]M[n]S или P[n]W
- * где P обозначает период, T разделяет дату и время.
+ * Uses the ISO 8601 standard for representing durations:
+ * P[n]Y[n]M[n]DT[n]H[n]M[n]S or P[n]W
+ * where P denotes period and T separates date and time.
  *
- * @param ms - Количество миллисекунд для форматирования
- * @returns Строка в формате ISO 8601, например "P1Y1D1H2M3S" или "PT1H30M45S"
+ * @param ms - Number of milliseconds to format
+ * @returns String in ISO 8601 format, e.g. "P1Y1D1H2M3S" or "PT1H30M45S"
  *
  * @example
  * ```typescript
@@ -172,7 +172,7 @@ export function formatIso(ms: number): string {
   const isNegative = ms < 0
   let remaining = Math.abs(ms)
 
-  // Вычисляем все компоненты
+  // Compute all components
   const years = Math.floor(remaining / intervals.years.multiplier)
   remaining %= intervals.years.multiplier
 
@@ -190,7 +190,7 @@ export function formatIso(ms: number): string {
 
   const seconds = Math.floor(remaining / intervals.seconds.multiplier)
 
-  // Формируем части даты и времени
+  // Build date and time parts
   const dateParts: string[] = []
   const timeParts: string[] = []
 
@@ -202,26 +202,26 @@ export function formatIso(ms: number): string {
   if (seconds > 0 || (dateParts.length === 0 && timeParts.length === 0))
     timeParts.push(`${seconds}S`)
 
-  // Формируем результат: P + дата + T + время
+  // Build result: P + date + T + time
   let result = "P"
 
   if (dateParts.length > 0) result += dateParts.join("")
   if (timeParts.length > 0) result += `T${timeParts.join("")}`
-  // Если нет ни даты, ни времени, добавляем T0S
+  // If there is neither date nor time, add T0S
   else result += "T0S"
 
   return isNegative ? `-${result}` : result
 }
 
 /**
- * Форматирует миллисекунды в формат с двоеточиями.
+ * Formats milliseconds into a colon-separated format.
  *
- * Формат: дни:часы:минуты:секунды (DD:HH:MM:SS)
- * Если дней нет, используется формат часы:минуты:секунды (HH:MM:SS)
- * Если часов нет, используется формат минуты:секунды (MM:SS)
+ * Format: days:hours:minutes:seconds (DD:HH:MM:SS)
+ * If there are no days, uses hours:minutes:seconds (HH:MM:SS)
+ * If there are no hours, uses minutes:seconds (MM:SS)
  *
- * @param ms - Количество миллисекунд для форматирования
- * @returns Строка в формате "1:01:02:03" или "01:02:03" или "02:03"
+ * @param ms - Number of milliseconds to format
+ * @returns String in the format "1:01:02:03", "01:02:03", or "02:03"
  *
  * @example
  * ```typescript
@@ -255,14 +255,14 @@ export function formatColon(ms: number): string {
 
   const parts: number[] = []
 
-  // Если есть дни, показываем полный формат D:HH:MM:SS
+  // If there are days, show the full D:HH:MM:SS format
   if (days > 0) parts.push(days, hours, minutes, seconds)
-  // Если есть часы, показываем формат HH:MM:SS
+  // If there are hours, show HH:MM:SS format
   else if (hours > 0) parts.push(hours, minutes, seconds)
-  // Иначе показываем формат MM:SS
+  // Otherwise show MM:SS format
   else parts.push(minutes, seconds)
 
-  // Форматируем с ведущими нулями для всех компонентов кроме первого
+  // Format with leading zeros for all components except the first
   const formatted = parts
     .map((part, index) => (index === 0 ? String(part) : String(part).padStart(2, "0")))
     .join(":")
@@ -271,13 +271,13 @@ export function formatColon(ms: number): string {
 }
 
 /**
- * Форматирует миллисекунды в строковое представление числа.
+ * Formats milliseconds into a numeric string representation.
  *
- * Возвращает число как строку без разделителей.
- * Для Infinity, -Infinity и NaN возвращает соответствующие строки.
+ * Returns the number as a string without separators.
+ * For Infinity, -Infinity, and NaN, returns the corresponding strings.
  *
- * @param ms - Количество миллисекунд для форматирования
- * @returns Строка с числом (например, "36300000")
+ * @param ms - Number of milliseconds to format
+ * @returns String with the number (e.g. "36300000")
  *
  * @example
  * ```typescript

@@ -223,72 +223,72 @@ test("formatColon pads with leading zeros", () => {
 })
 
 test("formatColon adapts format based on largest component", () => {
-  // Только минуты и секунды
+  // Minutes and seconds only
   assert.strictEqual(formatColon(630_000), "10:30")
   assert.strictEqual(formatColon(120_000), "2:00")
 
-  // Часы, минуты и секунды
+  // Hours, minutes, and seconds
   assert.strictEqual(formatColon(3_600_000), "1:00:00")
   assert.strictEqual(formatColon(5_445_000), "1:30:45")
 
-  // Дни, часы, минуты и секунды
+  // Days, hours, minutes, and seconds
   assert.strictEqual(formatColon(86_400_000), "1:00:00:00")
   assert.strictEqual(formatColon(86_400_000 + 3_600_000 + 120_000 + 3_000), "1:01:02:03")
 })
 
 test("formatShort handles edge cases", () => {
-  // Очень маленькие значения
+  // Very small values
   assert.strictEqual(formatShort(1), "1ms")
   assert.strictEqual(formatShort(500), "500ms")
 
-  // Очень большие значения
+  // Very large values
   const veryLarge = 2 * intervals.years.multiplier + 3 * intervals.months.multiplier
   assert.strictEqual(formatShort(veryLarge), "2y 3mo")
 
-  // Только миллисекунды
+  // Milliseconds only
   assert.strictEqual(formatShort(999), "999ms")
 })
 
 test("formatLong handles edge cases", () => {
-  // Очень маленькие значения
+  // Very small values
   assert.strictEqual(formatLong(1), "1 millisecond")
   assert.strictEqual(formatLong(500), "500 milliseconds")
 
-  // Очень большие значения
+  // Very large values
   const veryLarge = 2 * intervals.years.multiplier + 3 * intervals.months.multiplier
   assert.strictEqual(formatLong(veryLarge), "2 years 3 months")
 
-  // Только миллисекунды
+  // Milliseconds only
   assert.strictEqual(formatLong(999), "999 milliseconds")
 })
 
 test("formatIso handles edge cases", () => {
-  // Только секунды
+  // Seconds only
   assert.strictEqual(formatIso(3_000), "PT3S")
   assert.strictEqual(formatIso(1_000), "PT1S")
 
-  // Только дата без времени
+  // Date only, no time
   assert.strictEqual(
     formatIso(intervals.years.multiplier + intervals.months.multiplier),
     "P1Y1MT0S"
   )
 
-  // Только время без даты
+  // Time only, no date
   assert.strictEqual(formatIso(intervals.hours.multiplier + intervals.minutes.multiplier), "PT1H1M")
 })
 
 test("formatColon handles edge cases", () => {
-  // Только секунды (меньше минуты)
+  // Seconds only (less than a minute)
   assert.strictEqual(formatColon(30_000), "0:30")
   assert.strictEqual(formatColon(59_000), "0:59")
 
-  // Только минуты (меньше часа)
+  // Minutes only (less than an hour)
   assert.strictEqual(formatColon(120_000), "2:00")
 
-  // Только часы (меньше дня)
+  // Hours only (less than a day)
   assert.strictEqual(formatColon(72_000_000), "20:00:00")
 
-  // Много дней
+  // Many days
   assert.strictEqual(formatColon(5 * intervals.days.multiplier), "5:00:00:00")
 })
 

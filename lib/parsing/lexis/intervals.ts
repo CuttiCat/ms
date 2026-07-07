@@ -1,96 +1,96 @@
 import type { DeepReadonly } from "@cutticat/types"
 
 /**
- * Определение временного интервала.
+ * Time interval definition.
  *
- * Содержит список допустимых названий интервала и множитель для преобразования
- * в миллисекунды.
+ * Contains a list of valid interval names and a multiplier for converting
+ * to milliseconds.
  */
 export type Interval = {
   /**
-   * Массив допустимых названий интервала.
-   * Например, для часов: ["h", "hr", "hrs", "hour", "hours"]
+   * Array of valid interval names.
+   * For example, for hours: ["h", "hr", "hrs", "hour", "hours"]
    */
   names: string[]
   /**
-   * Множитель для преобразования единиц интервала в миллисекунды.
-   * Например, для часов: 60 * 60 * 1_000 = 3_600_000 мс
+   * Multiplier for converting interval units to milliseconds.
+   * For example, for hours: 60 * 60 * 1_000 = 3_600_000 ms
    */
   multiplier: number
 }
 
 /**
- * Словарь всех поддерживаемых временных интервалов.
+ * Dictionary of all supported time intervals.
  *
- * Порядок важен: конфликтующие имена (например, "m" для месяцев и минут)
- * должны идти первыми, чтобы при поиске находился правильный интервал.
+ * Order matters: conflicting names (e.g. "m" for months and minutes)
+ * must come first so the correct interval is found during lookup.
  *
  * @example
  * ```typescript
- * intervals.hours.multiplier // 3_600_000 (1 час в миллисекундах)
+ * intervals.hours.multiplier // 3_600_000 (1 hour in milliseconds)
  * intervals.minutes.names // ["m", "min", "mins", "minute", "minutes"]
  * ```
  */
 export const intervals = {
   /**
-   * Годы.
-   * Множитель: 365 дней = 31_536_000_000 мс
+   * Years.
+   * Multiplier: 365 days = 31_536_000_000 ms
    */
   years: {
     names: ["y", "yr", "yrs", "year", "years"] as readonly string[],
     multiplier: 365 * 24 * 60 * 60 * 1000,
   },
   /**
-   * Месяцы.
-   * Множитель: 30 дней = 2_592_000_000 мс
+   * Months.
+   * Multiplier: 30 days = 2_592_000_000 ms
    */
   months: {
     names: ["mo", "mos", "month", "months"] as readonly string[],
     multiplier: 30 * 24 * 60 * 60 * 1_000,
   },
   /**
-   * Недели.
-   * Множитель: 7 дней = 604_800_000 мс
+   * Weeks.
+   * Multiplier: 7 days = 604_800_000 ms
    */
   weeks: {
     names: ["w", "wk", "wks", "week", "weeks"] as readonly string[],
     multiplier: 7 * 24 * 60 * 60 * 1_000,
   },
   /**
-   * Дни.
-   * Множитель: 24 часа = 86_400_000 мс
+   * Days.
+   * Multiplier: 24 hours = 86_400_000 ms
    */
   days: {
     names: ["d", "day", "days"] as readonly string[],
     multiplier: 24 * 60 * 60 * 1_000,
   },
   /**
-   * Часы.
-   * Множитель: 60 минут = 3_600_000 мс
+   * Hours.
+   * Multiplier: 60 minutes = 3_600_000 ms
    */
   hours: {
     names: ["h", "hr", "hrs", "hour", "hours"] as readonly string[],
     multiplier: 60 * 60 * 1_000,
   },
   /**
-   * Минуты.
-   * Множитель: 60 секунд = 60_000 мс
+   * Minutes.
+   * Multiplier: 60 seconds = 60_000 ms
    */
   minutes: {
     names: ["m", "min", "mins", "minute", "minutes"] as readonly string[],
     multiplier: 60 * 1_000,
   },
   /**
-   * Секунды.
-   * Множитель: 1_000 мс
+   * Seconds.
+   * Multiplier: 1_000 ms
    */
   seconds: {
     names: ["s", "sec", "secs", "second", "seconds"] as readonly string[],
     multiplier: 1_000,
   },
   /**
-   * Миллисекунды.
-   * Множитель: 1 мс
+   * Milliseconds.
+   * Multiplier: 1 ms
    */
   milliseconds: {
     names: ["ms", "msec", "msecs", "millisecond", "milliseconds"] as readonly string[],

@@ -5,7 +5,7 @@ import { intervals } from "@/parsing/lexis/intervals.js"
 import type { Token } from "@/parsing/lexis/types.js"
 
 /**
- * Сравнивает токены, игнорируя поле location.
+ * Compares tokens, ignoring the location field.
  */
 function assertTokensEqual(actual: Token[], expected: Token[]): void {
   const normalize = (tokens: Token[]) =>
@@ -41,36 +41,36 @@ test("tokenize parses operator tokens", () => {
 })
 
 test("tokenize parses interval name tokens", () => {
-  // Годы
+  // Years
   assertTokensEqual(tokenize("y"), [{ type: "interval", multiplier: intervals.years.multiplier }])
   assertTokensEqual(tokenize("yr"), [{ type: "interval", multiplier: intervals.years.multiplier }])
   assertTokensEqual(tokenize("year"), [
     { type: "interval", multiplier: intervals.years.multiplier },
   ])
 
-  // Месяцы
+  // Months
   assertTokensEqual(tokenize("mo"), [{ type: "interval", multiplier: intervals.months.multiplier }])
   assertTokensEqual(tokenize("month"), [
     { type: "interval", multiplier: intervals.months.multiplier },
   ])
 
-  // Недели
+  // Weeks
   assertTokensEqual(tokenize("w"), [{ type: "interval", multiplier: intervals.weeks.multiplier }])
   assertTokensEqual(tokenize("week"), [
     { type: "interval", multiplier: intervals.weeks.multiplier },
   ])
 
-  // Дни
+  // Days
   assertTokensEqual(tokenize("d"), [{ type: "interval", multiplier: intervals.days.multiplier }])
   assertTokensEqual(tokenize("day"), [{ type: "interval", multiplier: intervals.days.multiplier }])
 
-  // Часы
+  // Hours
   assertTokensEqual(tokenize("h"), [{ type: "interval", multiplier: intervals.hours.multiplier }])
   assertTokensEqual(tokenize("hour"), [
     { type: "interval", multiplier: intervals.hours.multiplier },
   ])
 
-  // Минуты
+  // Minutes
   assertTokensEqual(tokenize("min"), [
     { type: "interval", multiplier: intervals.minutes.multiplier },
   ])
@@ -78,13 +78,13 @@ test("tokenize parses interval name tokens", () => {
     { type: "interval", multiplier: intervals.minutes.multiplier },
   ])
 
-  // Секунды
+  // Seconds
   assertTokensEqual(tokenize("s"), [{ type: "interval", multiplier: intervals.seconds.multiplier }])
   assertTokensEqual(tokenize("second"), [
     { type: "interval", multiplier: intervals.seconds.multiplier },
   ])
 
-  // Миллисекунды
+  // Milliseconds
   assertTokensEqual(tokenize("ms"), [
     { type: "interval", multiplier: intervals.milliseconds.multiplier },
   ])
@@ -173,7 +173,7 @@ test("tokenize prioritizes patterns correctly", () => {
 })
 
 test("tokenize parses multiple tokens", () => {
-  // Число + оператор + число
+  // Number + operator + number
   assertTokensEqual(tokenize("10+20"), [
     { type: "number", value: 10 },
     { type: "operator", operator: "+" },
@@ -186,7 +186,7 @@ test("tokenize parses multiple tokens", () => {
     { type: "number", value: 3 },
   ])
 
-  // Число + интервал
+  // Number + interval
   assertTokensEqual(tokenize("10h"), [
     { type: "number", value: 10 },
     { type: "interval", multiplier: intervals.hours.multiplier },
@@ -197,7 +197,7 @@ test("tokenize parses multiple tokens", () => {
     { type: "interval", multiplier: intervals.minutes.multiplier },
   ])
 
-  // Несколько чисел с интервалами
+  // Multiple numbers with intervals
   assertTokensEqual(tokenize("1h2min3s"), [
     { type: "number", value: 1 },
     { type: "interval", multiplier: intervals.hours.multiplier },
@@ -207,7 +207,7 @@ test("tokenize parses multiple tokens", () => {
     { type: "interval", multiplier: intervals.seconds.multiplier },
   ])
 
-  // Длительность + оператор + длительность
+  // Duration + operator + duration
   assertTokensEqual(tokenize("10:00+5:30"), [
     { type: "duration", value: 10 * intervals.minutes.multiplier },
     { type: "operator", operator: "+" },
@@ -217,7 +217,7 @@ test("tokenize parses multiple tokens", () => {
     },
   ])
 
-  // Число + оператор + длительность
+  // Number + operator + duration
   assertTokensEqual(tokenize("5+10:30"), [
     { type: "number", value: 5 },
     { type: "operator", operator: "+" },
@@ -227,7 +227,7 @@ test("tokenize parses multiple tokens", () => {
     },
   ])
 
-  // Сложное выражение
+  // Complex expression
   assertTokensEqual(tokenize("1h+2min-30s"), [
     { type: "number", value: 1 },
     { type: "interval", multiplier: intervals.hours.multiplier },
@@ -241,7 +241,7 @@ test("tokenize parses multiple tokens", () => {
 })
 
 test("tokenize handles whitespace between tokens", () => {
-  // Пробелы между числами и операторами
+  // Whitespace between numbers and operators
   assertTokensEqual(tokenize("10 + 20"), [
     { type: "number", value: 10 },
     { type: "operator", operator: "+" },
@@ -254,7 +254,7 @@ test("tokenize handles whitespace between tokens", () => {
     { type: "number", value: 3 },
   ])
 
-  // Пробелы между числом и интервалом
+  // Whitespace between number and interval
   assertTokensEqual(tokenize("10 h"), [
     { type: "number", value: 10 },
     { type: "interval", multiplier: intervals.hours.multiplier },
@@ -265,7 +265,7 @@ test("tokenize handles whitespace between tokens", () => {
     { type: "interval", multiplier: intervals.minutes.multiplier },
   ])
 
-  // Несколько пробелов
+  // Multiple spaces
   assertTokensEqual(tokenize("1 h + 2 min - 30 s"), [
     { type: "number", value: 1 },
     { type: "interval", multiplier: intervals.hours.multiplier },
@@ -277,7 +277,7 @@ test("tokenize handles whitespace between tokens", () => {
     { type: "interval", multiplier: intervals.seconds.multiplier },
   ])
 
-  // Пробелы вокруг длительности
+  // Whitespace around duration
   assertTokensEqual(tokenize("10:00 + 5:30"), [
     { type: "duration", value: 10 * intervals.minutes.multiplier },
     { type: "operator", operator: "+" },
@@ -287,7 +287,7 @@ test("tokenize handles whitespace between tokens", () => {
     },
   ])
 
-  // Смешанные типы пробелов
+  // Mixed whitespace types
   assertTokensEqual(tokenize("10\t+\n20"), [
     { type: "number", value: 10 },
     { type: "operator", operator: "+" },

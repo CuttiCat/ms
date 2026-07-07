@@ -1,7 +1,7 @@
 /**
- * Узел для унарного положительного знака.
+ * Node for unary positive sign.
  *
- * Представляет применение унарного оператора плюс к выражению.
+ * Represents applying a unary plus operator to an expression.
  *
  * @example
  * ```typescript
@@ -13,16 +13,16 @@
  * ```
  */
 export type PosNode = {
-  /** Тип узла - положительный */
+  /** Node type — positive */
   type: "pos"
-  /** Операнд */
+  /** Operand */
   operand: ExprNode
 }
 
 /**
- * Узел для унарного отрицания.
+ * Node for unary negation.
  *
- * Представляет применение унарного оператора минус к выражению.
+ * Represents applying a unary minus operator to an expression.
  *
  * @example
  * ```typescript
@@ -34,16 +34,16 @@ export type PosNode = {
  * ```
  */
 export type NegNode = {
-  /** Тип узла - унарное отрицание */
+  /** Node type — unary negation */
   type: "neg"
-  /** Операнд, к которому применяется отрицание */
+  /** Operand to which negation is applied */
   operand: ExprNode
 }
 
 /**
- * Узел для бинарного сложения.
+ * Node for binary addition.
  *
- * Представляет сложение двух выражений.
+ * Represents adding two expressions.
  *
  * @example
  * ```typescript
@@ -56,18 +56,18 @@ export type NegNode = {
  * ```
  */
 export type SumNode = {
-  /** Тип узла - сложение */
+  /** Node type — addition */
   type: "sum"
-  /** Левый операнд */
+  /** Left operand */
   left: ExprNode
-  /** Правый операнд */
+  /** Right operand */
   right: ExprNode
 }
 
 /**
- * Узел для бинарного вычитания.
+ * Node for binary subtraction.
  *
- * Представляет вычитание одного выражения из другого.
+ * Represents subtracting one expression from another.
  *
  * @example
  * ```typescript
@@ -80,53 +80,53 @@ export type SumNode = {
  * ```
  */
 export type SubNode = {
-  /** Тип узла - вычитание */
+  /** Node type — subtraction */
   type: "sub"
-  /** Левый операнд (уменьшаемое) */
+  /** Left operand (minuend) */
   left: ExprNode
-  /** Правый операнд (вычитаемое) */
+  /** Right operand (subtrahend) */
   right: ExprNode
 }
 
 /**
- * Узел для длительности.
+ * Node for a duration.
  *
- * Представляет значение длительности в миллисекундах.
- * Может быть получено из:
- * - Числа с интервалом: `10h`, `5min`, `30s`
- * - Числа без интервала (считается миллисекундами): `1000`
- * - Длительности в формате времени: `10:30`, `1:30:45`
+ * Represents a duration value in milliseconds.
+ * May be obtained from:
+ * - A number with an interval: `10h`, `5min`, `30s`
+ * - A number without an interval (treated as milliseconds): `1000`
+ * - A duration in time format: `10:30`, `1:30:45`
  *
  * @example
  * ```typescript
  * // "10h"
  * const node1: DurationNode = { type: "duration", value: 36_000_000 }
  *
- * // "1000" (1000 миллисекунд)
+ * // "1000" (1000 milliseconds)
  * const node2: DurationNode = { type: "duration", value: 1000 }
  *
- * // "10:30" (10 минут 30 секунд)
+ * // "10:30" (10 minutes 30 seconds)
  * const node3: DurationNode = { type: "duration", value: 630_000 }
  * ```
  */
 export type DurationNode = {
-  /** Тип узла - длительность */
+  /** Node type — duration */
   type: "duration"
-  /** Значение длительности в миллисекундах */
+  /** Duration value in milliseconds */
   value: number
 }
 
 /**
- * Узел выражения.
+ * Expression node.
  *
- * Представляет любое выражение в AST: унарные операции, бинарные операции или длительность.
+ * Represents any expression in the AST: unary operations, binary operations, or a duration.
  */
 export type ExprNode = PosNode | NegNode | SumNode | SubNode | DurationNode
 
 /**
- * Корневой узел AST.
+ * Root AST node.
  *
- * В текущей реализации совпадает с ExprNode, но может быть расширен в будущем
- * для поддержки других типов узлов (например, скобок, функций и т.д.).
+ * In the current implementation, equivalent to ExprNode, but may be extended in the future
+ * to support other node types (e.g. parentheses, functions, etc.).
  */
 export type Node = ExprNode

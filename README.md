@@ -1,44 +1,44 @@
 # @cutticat/ms
 
-Библиотека для парсинга и форматирования временных интервалов (длительностей) в проекте CuttiCat.
+A library for parsing and formatting time intervals (durations).
 
-## Содержание
+## Contents
 
-- [Обзор](#обзор)
-- [Установка](#установка)
-- [Быстрый старт](#быстрый-старт)
-- [Сравнение с ms](#сравнение-с-ms)
+- [Overview](#overview)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Comparison with ms](#comparison-with-ms)
 - [API](#api)
-- [Документация](#документация)
-- [Требования](#требования)
+- [Documentation](#documentation)
+- [Requirements](#requirements)
 
-## Обзор
+## Overview
 
-Библиотека предоставляет единую функцию `ms`, которая:
+The library provides a single `ms` function that:
 
-- **Парсит** строковые представления длительностей в миллисекунды
-- **Форматирует** миллисекунды в различные строковые форматы
+- **Parses** string duration representations into milliseconds
+- **Formats** milliseconds into various string formats
 
-Поддерживаются интервалы (y, yr, mo, w, d, h, min, s, ms), операции (+/-), форматы времени (MM:SS, HH:MM:SS), числа с научной нотацией.
+Supports intervals (y, yr, mo, w, d, h, min, s, ms), operations (+/-), time formats (MM:SS, HH:MM:SS), and numbers in scientific notation.
 
-## Установка
+## Installation
 
 ```bash
 pnpm i @cutticat/ms
 ```
 
-## Быстрый старт
+## Quick start
 
 ```typescript
 import { ms } from "@cutticat/ms"
 
-// Парсинг строк в миллисекунды
+// Parse strings into milliseconds
 ms("10h + 5min") // 36_300_000
 ms("1:30:45") // 5_445_000
 ms("-5min") // -300_000
 ms("1d 2mo - 1:10:20") // 5_266_180_000
 
-// Форматирование миллисекунд в строки
+// Format milliseconds into strings
 ms(36_300_000) // "10h 5m"
 ms(36_300_000, { format: "long" }) // "10 hours 5 minutes"
 ms(36_300_000, { format: "iso" }) // "PT10H5M"
@@ -46,53 +46,54 @@ ms(36_300_000, { format: "colon" }) // "10:05:00"
 ms(36_300_000, { format: "number" }) // "36300000"
 ```
 
-## Сравнение с ms
+## Comparison with ms
 
-Библиотека создана как расширенная альтернатива популярному пакету [ms](https://github.com/vercel/ms):
+This library is an extended alternative to the popular [ms](https://github.com/vercel/ms) package:
 
-| Возможность | ms | @cutticat/ms |
+| Feature | ms | @cutticat/ms |
 | :-------------: | :--: | :------------: |
-| Простой парсинг ("2 days") | ✅ | ✅ |
-| Арифметика ("10h + 5min", "1d - 30min") | ❌ | ✅ |
-| Формат MM:SS / HH:MM:SS ("1:30:45") | ❌ | ✅ |
-| Форматы вывода (short, long, iso, colon) | ❌ | ✅ |
-| Десятичные числа ("1.5h") | ❌ | ✅ |
-| Научная нотация ("12e3") | ❌ | ✅ |
-| Кастомные форматы (createMs) | ❌ | ✅ |
-| Унарные +/- ("-5min") | ❌ | ✅ |
+| Simple parsing ("2 days") | ✅ | ✅ |
+| Arithmetic ("10h + 5min", "1d - 30min") | ❌ | ✅ |
+| MM:SS / HH:MM:SS format ("1:30:45") | ❌ | ✅ |
+| Output formats (short, long, iso, colon) | ❌ | ✅ |
+| Decimal numbers ("1.5h") | ❌ | ✅ |
+| Scientific notation ("12e3") | ❌ | ✅ |
+| Custom formats (createMs) | ❌ | ✅ |
+| Unary +/- ("-5min") | ❌ | ✅ |
 
 ## API
 
-### Функции
+### Functions
 
-- `ms(input, options?)` — парсит строку в миллисекунды или форматирует число в строку
-- `createMs(options?)` — создаёт кастомный экземпляр с собственными форматтерами и форматом по умолчанию
+- `ms(input, options?)` — parses a string into milliseconds or formats a number into a string
+- `createMs(options?)` — creates a custom instance with its own formatters and default format
 
-### Форматы вывода
+### Output formats
 
-- `short` — короткий формат ("10h 5m")
-- `long` — полный формат ("10 hours 5 minutes")
+- `short` — short format ("10h 5m")
+- `long` — full format ("10 hours 5 minutes")
 - `iso` — ISO 8601 Duration ("PT10H5M")
-- `colon` — формат с двоеточиями ("10:05:00")
-- `number` — число как строка ("36300000")
+- `colon` — colon-separated format ("10:05:00")
+- `number` — number as a string ("36300000")
 
-### Типы
+### Types
 
-- `CreateMsOptions` — опции для `createMs`
-- `MsFormatOptions` — опции форматирования
-- `Ms` — тип функции `ms`
+- `CreateMsOptions` — options for `createMs`
+- `MsFormatOptions` — formatting options
+- `Ms` — type of the `ms` function
 
-## Документация
+## Documentation
 
-Подробная документация:
+Further documentation:
 
-- [Структура проекта](documents/STRUCTURE.md)
-- [Скрипты](documents/SCRIPTS.md)
-- [Руководство по стилю](documents/STYLE_GUIDE.md)
+- [Project structure](documents/STRUCTURE.md)
+- [Scripts](documents/SCRIPTS.md)
+- [Style guide](documents/STYLE_GUIDE.md)
+- [Contributing](documents/CONTRIBUTING.md)
 
-Полная документация API доступна в JSDoc-комментариях.
+Full API documentation is available in JSDoc comments.
 
-## Требования
+## Requirements
 
 - Node.js >= 22.0.0
 - pnpm >= 10.17.0

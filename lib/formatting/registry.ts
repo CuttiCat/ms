@@ -1,18 +1,18 @@
 import { formatColon, formatIso, formatLong, formatNumber, formatShort } from "./formatters.js"
 
 /**
- * Тип реестра форматтеров.
+ * Formatter registry type.
  *
- * Сопоставляет ключи форматтеров с функциями преобразования миллисекунд в строку.
+ * Maps formatter keys to functions that convert milliseconds to a string.
  *
- * @template T - Строковые ключи форматтеров (например, "short" | "long" | "iso")
+ * @template T - String keys of formatters (e.g. "short" | "long" | "iso")
  */
 export type FormatterRegistry<T extends string = string> = Record<T, (ms: number) => string>
 
 /**
- * Реестр форматтеров по умолчанию.
+ * Default formatter registry.
  *
- * Содержит форматы: short, long, iso, colon, number.
+ * Contains formats: short, long, iso, colon, number.
  */
 export const defaultFormatterRegistry = {
   short: formatShort,

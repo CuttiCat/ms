@@ -28,25 +28,25 @@ test("ms formats number with custom format", () => {
 })
 
 test("ms handles edge cases for string input", () => {
-  // Пустая строка
+  // Empty string
   assert.strictEqual(ms(""), 0)
 
-  // Только пробелы
+  // Whitespace only
   assert.strictEqual(ms("   "), 0)
 
-  // Сложные выражения
+  // Complex expressions
   assert.strictEqual(ms("10h + 5min - 2s"), 36_298_000)
   assert.strictEqual(ms("1h - 30min + 15s"), 1_815_000)
   assert.strictEqual(ms("1d + 2h - 30min + 15s"), 91_815_000)
 })
 
 test("ms handles edge cases for number input", () => {
-  // Очень большие значения
+  // Very large values
   const largeValue = 10 * intervals.years.multiplier + 5 * intervals.months.multiplier
   assert.strictEqual(typeof ms(largeValue), "string")
   assert.ok(ms(largeValue).includes("10y"))
 
-  // Очень маленькие значения
+  // Very small values
   assert.strictEqual(ms(1), "1ms")
   assert.strictEqual(ms(500), "500ms")
   assert.strictEqual(ms(999), "999ms")
@@ -122,7 +122,7 @@ test("createMs preserves type safety", () => {
     defaultFormat: "format1",
   })
 
-  // TypeScript должен проверять, что format существует
+  // TypeScript should verify that format exists
   assert.strictEqual(customMs(1000, { format: "format1" }), "format1:1000")
   assert.strictEqual(customMs(1000, { format: "format2" }), "format2:1000")
 })
@@ -156,15 +156,15 @@ test("ms handles zero in all formats", () => {
 })
 
 test("ms handles complex parsing expressions", () => {
-  // Цепочки операций
+  // Operation chains
   assert.strictEqual(ms("10h + 5min - 2s"), 36_298_000)
   assert.strictEqual(ms("1h - 30min + 15s"), 1_815_000)
 
-  // Склеивание интервалов
+  // Concatenated intervals
   assert.strictEqual(ms("1d 2mo - 1:10:20"), 5_266_180_000)
   assert.strictEqual(ms("10h 5min + 2d 3w"), 2_023_500_000)
 
-  // Унарные операторы
+  // Unary operators
   assert.strictEqual(ms("-5min"), -300_000)
   assert.strictEqual(ms("+5min"), 300_000)
   assert.strictEqual(ms("-1h + 2min"), -58 * 60_000)
@@ -177,9 +177,9 @@ test("ms handles decimal numbers", () => {
 })
 
 test("ms handles duration formats", () => {
-  assert.strictEqual(ms("10:30"), 630_000) // 10 минут 30 секунд
-  assert.strictEqual(ms("1:30:45"), 5_445_000) // 1 час 30 минут 45 секунд
-  assert.strictEqual(ms("0:30"), 30_000) // 30 секунд
+  assert.strictEqual(ms("10:30"), 630_000) // 10 minutes 30 seconds
+  assert.strictEqual(ms("1:30:45"), 5_445_000) // 1 hour 30 minutes 45 seconds
+  assert.strictEqual(ms("0:30"), 30_000) // 30 seconds
 })
 
 test("createMs with empty options uses defaults", () => {
@@ -206,7 +206,7 @@ test("ms is consistent between parse and format", () => {
   for (const testCase of testCases) {
     const parsed = ms(testCase.input)
     assert.strictEqual(parsed, testCase.expected)
-    // Форматируем обратно и проверяем, что можем распарсить
+    // Format back and verify we can parse it
     const formatted = ms(parsed)
     assert.strictEqual(typeof formatted, "string")
     assert.ok(formatted.length > 0)

@@ -1,12 +1,24 @@
 {
   "name": "@cutticat/ms",
   "publishConfig": {
-    "registry": "https://registry.gitflic.ru/company/cutticat/package/-/npm/",
-    "access": "restricted"
+    "access": "public"
   },
   "version": "1.0.0",
   "description": "CuttiCat library for parsing and formatting durations",
   "author": "Maksim Victorovich Fomin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitflic.ru/project/cutticat-npm/ms.git"
+  },
+  "keywords": [
+    "duration",
+    "time",
+    "parse",
+    "format",
+    "milliseconds",
+    "humanize",
+    "cutticat"
+  ],
   "type": "module",
   "packageManager": "pnpm@10.17.0",
   "engines": {

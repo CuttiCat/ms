@@ -2,27 +2,27 @@ import type { DeepReadonly } from "@cutticat/types"
 import type { Node } from "./syntax/types.js"
 
 /**
- * Вычисляет значение AST (абстрактного синтаксического дерева) в миллисекундах.
+ * Evaluates an AST (abstract syntax tree) value in milliseconds.
  *
- * Рекурсивно обходит дерево и вычисляет итоговое значение длительности.
- * Поддерживает все типы узлов: длительности, унарные операции (плюс, минус),
- * бинарные операции (сложение, вычитание).
+ * Recursively traverses the tree and computes the final duration value.
+ * Supports all node types: durations, unary operations (plus, minus),
+ * and binary operations (addition, subtraction).
  *
- * @param node - Корневой узел AST для вычисления
- * @returns Значение длительности в миллисекундах
+ * @param node - Root AST node to evaluate
+ * @returns Duration value in milliseconds
  *
  * @example
  * ```typescript
- * // Простая длительность
+ * // Simple duration
  * compute({ type: "duration", value: 1000 }) // 1000
  *
- * // Унарное отрицание
+ * // Unary negation
  * compute({
  *   type: "neg",
  *   operand: { type: "duration", value: 300_000 }
  * }) // -300_000
  *
- * // Бинарное сложение
+ * // Binary addition
  * compute({
  *   type: "sum",
  *   left: { type: "duration", value: 36_000_000 },

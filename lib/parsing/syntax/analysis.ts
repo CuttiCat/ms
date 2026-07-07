@@ -3,19 +3,19 @@ import type { Token } from "../lexis/types.js"
 import type { DurationNode, ExprNode, Node } from "./types.js"
 
 /**
- * Парсер для преобразования последовательности токенов в AST (абстрактное синтаксическое дерево).
+ * Parser for converting a token sequence into an AST (abstract syntax tree).
  *
- * Поддерживает:
- * - Бинарные операции сложения и вычитания (цепочки операций неограниченной длины)
- * - Унарные операции плюс (создает PosNode) и минус (создает NegNode)
- * - Числа с интервалами (умножаются на multiplier интервала)
- * - Числа без интервалов (интерпретируются как миллисекунды)
- * - Длительности в формате времени (MM:SS или HH:MM:SS)
- * - Несколько длительностей подряд без операторов (суммируются)
+ * Supports:
+ * - Binary addition and subtraction operations (chains of unlimited length)
+ * - Unary plus (creates PosNode) and minus (creates NegNode) operations
+ * - Numbers with intervals (multiplied by the interval multiplier)
+ * - Numbers without intervals (interpreted as milliseconds)
+ * - Durations in time format (MM:SS or HH:MM:SS)
+ * - Multiple consecutive durations without operators (summed)
  *
- * @param tokens - Массив токенов для парсинга
- * @returns Корневой узел AST
- * @throws {Error} Если последовательность токенов некорректна
+ * @param tokens - Array of tokens to parse
+ * @returns Root AST node
+ * @throws {Error} If the token sequence is invalid
  *
  * @example
  * ```typescript
@@ -37,12 +37,12 @@ import type { DurationNode, ExprNode, Node } from "./types.js"
  * const ast3 = analyze(tokens3)
  * // { type: "pos", operand: { type: "duration", value: 300_000 } }
  *
- * // "1000" (1000 миллисекунд)
+ * // "1000" (1000 milliseconds)
  * const tokens4 = tokenize("1000")
  * const ast4 = analyze(tokens4)
  * // { type: "duration", value: 1000 }
  *
- * // "10h 5min" (несколько длительностей подряд суммируются)
+ * // "10h 5min" (multiple consecutive durations are summed)
  * const tokens5 = tokenize("10h 5min")
  * const ast5 = analyze(tokens5)
  * // { type: "sum", left: { type: "duration", value: 36_000_000 }, right: { type: "duration", value: 300_000 } }
@@ -59,7 +59,7 @@ export function analyze(tokens: DeepReadonly<Token[]>): Node {
 
   const result = parseExpression()
 
-  // Проверяем, что все токены были обработаны
+  // Verify that all tokens were consumed
   if (index < tokens.length) throwUnexpectedTokenOrEnd(tokens[index])
 
   return result
@@ -69,11 +69,11 @@ export function analyze(tokens: DeepReadonly<Token[]>): Node {
   // ============================================================================
 
   /**
-   * Парсит выражение: терм [оператор терм]*
+   * Parses an expression: term [operator term]*
    *
-   * Выражение может содержать цепочку бинарных операторов (сложение или вычитание)
-   * неограниченной длины. Операции выполняются слева направо (левоассоциативно).
-   * Если операторов нет, возвращает терм как есть.
+   * An expression may contain a chain of binary operators (addition or subtraction)
+   * of unlimited length. Operations are evaluated left to right (left-associative).
+   * If there are no operators, returns the term as-is.
    */
   function parseExpression(): ExprNode {
     let node = parseTerm()
@@ -101,18 +101,18 @@ export function analyze(tokens: DeepReadonly<Token[]>): Node {
   }
 
   /**
-   * Парсит терм: [унарный_знак] длительность [длительность ...]
+   * Parses a term: [unary_sign] duration [duration ...]
    *
-   * Терм может начинаться с унарного знака (плюс или минус).
-   * После знака может следовать одна или несколько длительностей подряд
-   * (без операторов между ними), которые суммируются.
+   * A term may start with a unary sign (plus or minus).
+   * After the sign, one or more consecutive durations may follow
+   * (without operators between them), which are summed.
    */
   function parseTerm(): ExprNode {
     const sign = tryParseSign()
 
     let node: ExprNode | undefined
 
-    // Парсим одну или несколько длительностей подряд (суммируем их)
+    // Parse one or more consecutive durations (sum them)
     while (true) {
       const duration = tryParseDuration()
       if (duration == null) break
@@ -121,7 +121,7 @@ export function analyze(tokens: DeepReadonly<Token[]>): Node {
 
     if (node == null) throwUnexpectedTokenOrEnd(tokens[index])
 
-    // Применяем унарный знак, если он был
+    // Apply unary sign if present
     switch (sign) {
       case 1:
         return { type: "pos", operand: node }
@@ -135,12 +135,12 @@ export function analyze(tokens: DeepReadonly<Token[]>): Node {
   }
 
   /**
-   * Пытается распарсить унарный знак (плюс или минус).
+   * Attempts to parse a unary sign (plus or minus).
    *
-   * Если текущий токен является оператором "+" или "-", увеличивает индекс
-   * и возвращает соответствующий знак. Иначе возвращает undefined.
+   * If the current token is a "+" or "-" operator, increments the index
+   * and returns the corresponding sign. Otherwise returns undefined.
    *
-   * @returns 1 для "+", -1 для "-", или undefined если знака нет
+   * @returns 1 for "+", -1 for "-", or undefined if no sign is present
    */
   function tryParseSign(): -1 | 1 | undefined {
     const token = tokens[index]
@@ -163,15 +163,15 @@ export function analyze(tokens: DeepReadonly<Token[]>): Node {
   }
 
   /**
-   * Пытается распарсить длительность из текущей позиции.
+   * Attempts to parse a duration from the current position.
    *
-   * Поддерживает два формата:
-   * 1. Готовый duration токен (например, "10:30")
-   * 2. Число с опциональным интервалом (например, "10h" или "1000")
+   * Supports two formats:
+   * 1. A ready-made duration token (e.g. "10:30")
+   * 2. A number with an optional interval (e.g. "10h" or "1000")
    *
-   * Если длительность не найдена, возвращает undefined и не изменяет индекс.
+   * If no duration is found, returns undefined without changing the index.
    *
-   * @returns Узел DurationNode или undefined если длительность не найдена
+   * @returns A DurationNode, or undefined if no duration was found
    */
   function tryParseDuration(): DurationNode | undefined {
     let token = tokens[index]
@@ -180,22 +180,22 @@ export function analyze(tokens: DeepReadonly<Token[]>): Node {
 
     switch (token.type) {
       case "duration":
-        // Готовая длительность (например, "10:30")
+        // Ready-made duration (e.g. "10:30")
         ++index
         return { type: "duration", value: token.value }
 
       case "number": {
-        // Число с опциональным интервалом
+        // Number with optional interval
         let value = token.value
 
         token = tokens[++index]
 
-        // Если следующий токен - интервал, умножаем значение на его множитель
+        // If the next token is an interval, multiply the value by its multiplier
         if (token != null && token.type === "interval") {
           value *= token.multiplier
           ++index
         }
-        // Иначе число интерпретируется как миллисекунды
+        // Otherwise the number is interpreted as milliseconds
 
         return { type: "duration", value }
       }
@@ -210,9 +210,9 @@ export function analyze(tokens: DeepReadonly<Token[]>): Node {
   // ============================================================================
 
   /**
-   * Выбрасывает ошибку о неожиданном токене или конце последовательности.
+   * Throws an error for an unexpected token or end of sequence.
    *
-   * Если токен передан, вызывает throwUnexpectedToken, иначе throwUnexpectedEnd.
+   * If a token is provided, calls throwUnexpectedToken; otherwise throwUnexpectedEnd.
    */
   function throwUnexpectedTokenOrEnd(token?: DeepReadonly<Token> | undefined): never {
     if (token == null) throwUnexpectedEnd()
@@ -220,10 +220,10 @@ export function analyze(tokens: DeepReadonly<Token[]>): Node {
   }
 
   /**
-   * Выбрасывает ошибку о неожиданном токене.
+   * Throws an error for an unexpected token.
    *
-   * Формирует сообщение об ошибке, включая тип токена и его значение
-   * (если доступна информация о местоположении).
+   * Builds an error message including the token type and its value
+   * (if location information is available).
    */
   function throwUnexpectedToken(token: DeepReadonly<Token>): never {
     let tokenString = `<${token.type}>`
@@ -240,9 +240,9 @@ export function analyze(tokens: DeepReadonly<Token[]>): Node {
   }
 
   /**
-   * Выбрасывает ошибку о неожиданном конце последовательности токенов.
+   * Throws an error for an unexpected end of the token sequence.
    *
-   * Используется когда парсер ожидает токен, но последовательность закончилась.
+   * Used when the parser expects a token but the sequence has ended.
    */
   function throwUnexpectedEnd(): never {
     throw new Error("Unexpected end of tokens while parsing duration")

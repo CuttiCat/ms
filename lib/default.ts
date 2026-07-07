@@ -1,44 +1,44 @@
 import { createMs } from "./factory.js"
 
 /**
- * Функция по умолчанию для работы с временными интервалами.
+ * Default function for working with time intervals.
  *
- * Предоставляет удобный API для:
- * - Парсинга строковых представлений временных интервалов в миллисекунды
- * - Форматирования миллисекунд в различные строковые форматы
+ * Provides a convenient API for:
+ * - Parsing string time interval representations into milliseconds
+ * - Formatting milliseconds into various string formats
  *
- * **Парсинг строк:**
- * - Поддерживает интервалы: `y`, `yr`, `yrs`, `mo`, `mos`, `w`, `wk`, `wks`, `d`, `h`, `hr`, `hrs`, `m`, `min`, `mins`, `s`, `sec`, `secs`, `ms`, `msec`, `msecs`
- * - Поддерживает операции: сложение (`+`), вычитание (`-`), унарные плюс/минус
- * - Поддерживает форматы длительности: `MM:SS`, `HH:MM:SS`
- * - Числа без указания интервала интерпретируются как миллисекунды
+ * **String parsing:**
+ * - Supports intervals: `y`, `yr`, `yrs`, `mo`, `mos`, `w`, `wk`, `wks`, `d`, `h`, `hr`, `hrs`, `m`, `min`, `mins`, `s`, `sec`, `secs`, `ms`, `msec`, `msecs`
+ * - Supports operations: addition (`+`), subtraction (`-`), unary plus/minus
+ * - Supports duration formats: `MM:SS`, `HH:MM:SS`
+ * - Numbers without an interval are interpreted as milliseconds
  *
- * **Форматирование чисел:**
- * - По умолчанию используется формат "short" (например, "10h 5m")
- * - Доступные форматы: "short", "long", "iso", "colon", "number"
+ * **Number formatting:**
+ * - Uses the "short" format by default (e.g. "10h 5m")
+ * - Available formats: "short", "long", "iso", "colon", "number"
  *
- * @param input - Число (миллисекунды) для форматирования или строка для парсинга.
- * @param options - Опции форматирования (используются только для числового ввода).
+ * @param input - A number (milliseconds) to format, or a string to parse.
+ * @param options - Formatting options (used only for numeric input).
  *
- * @returns Если входное значение - число, возвращает отформатированную строку.
- *          Если входное значение - строка, возвращает число (миллисекунды).
+ * @returns If the input is a number, returns a formatted string.
+ *          If the input is a string, returns a number (milliseconds).
  *
- * @throws {Error} Если переданное число не является конечным (NaN, Infinity, -Infinity).
- * @throws {Error} Если указанный форматтер не найден в реестре.
- * @throws {Error} Если тип входного значения не является числом или строкой.
- * @throws {Error} Если строка не может быть распарсена (неожиданный токен, неожиданный конец строки).
+ * @throws {Error} If the provided number is not finite (NaN, Infinity, -Infinity).
+ * @throws {Error} If the specified formatter is not found in the registry.
+ * @throws {Error} If the input type is neither a number nor a string.
+ * @throws {Error} If the string cannot be parsed (unexpected token, unexpected end of string).
  *
  * @example
  * ```typescript
  * import { ms } from "@cutticat/ms"
  *
- * // Парсинг строк в миллисекунды
+ * // Parse strings into milliseconds
  * ms("10h + 5min") // 36300000
  * ms("1:30:45") // 5445000
  * ms("1d 2mo - 1:10:20") // 5266180000
  * ms("-5min") // -300000
  *
- * // Форматирование миллисекунд в строки
+ * // Format milliseconds into strings
  * ms(36300000) // "10h 5m"
  * ms(36300000, { format: "long" }) // "10 hours 5 minutes"
  * ms(36300000, { format: "iso" }) // "PT10H5M"

@@ -1,5 +1,5 @@
 /**
- * @cutticat/ms — парсинг и форматирование временных интервалов.
+ * @cutticat/ms — parsing and formatting time intervals.
  *
  * @packageDocumentation
  */

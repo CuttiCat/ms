@@ -1,32 +1,32 @@
 import type { Operator } from "./operators.js"
 
 /**
- * Местоположение токена в исходной строке.
+ * Token location in the source string.
  *
- * Используется для диагностики ошибок и отображения контекста при парсинге.
+ * Used for error diagnostics and displaying context during parsing.
  */
 export type TokenLocation = {
-  /** Исходная строка */
+  /** Source string */
   source: string
-  /** Индекс начала токена в исходной строке */
+  /** Start index of the token in the source string */
   index: number
-  /** Длина токена в исходной строке */
+  /** Length of the token in the source string */
   length: number
 }
 
 /**
- * Базовый тип токена.
+ * Base token type.
  *
- * Представляет базовые свойства токена.
+ * Represents the basic properties of a token.
  */
 export type TokenBase = {
   location?: TokenLocation | undefined
 }
 
 /**
- * Токен для оператора.
+ * Operator token.
  *
- * Представляет арифметический оператор в токенизированной строке.
+ * Represents an arithmetic operator in a tokenized string.
  *
  * @example
  * ```typescript
@@ -34,90 +34,90 @@ export type TokenBase = {
  * ```
  */
 export type OperatorToken = TokenBase & {
-  /** Тип токена - оператор */
+  /** Token type — operator */
   type: "operator"
-  /** Значение оператора (например, "+" или "-") */
+  /** Operator value (e.g. "+" or "-") */
   operator: Operator
 }
 
 /**
- * Токен для числа.
+ * Number token.
  *
- * Представляет числовое значение в токенизированной строке.
- * Поддерживает целые числа, десятичные дроби и научную нотацию.
+ * Represents a numeric value in a tokenized string.
+ * Supports integers, decimal fractions, and scientific notation.
  *
  * @example
  * ```typescript
- * // Целое число
+ * // Integer
  * const token1: NumberToken = { type: "number", value: 123 }
  *
- * // Десятичное число
+ * // Decimal number
  * const token2: NumberToken = { type: "number", value: 123.456 }
  *
- * // Научная нотация
- * const token3: NumberToken = { type: "number", value: 12000 } // из "12e3"
+ * // Scientific notation
+ * const token3: NumberToken = { type: "number", value: 12000 } // from "12e3"
  * ```
  */
 export type NumberToken = TokenBase & {
-  /** Тип токена - число */
+  /** Token type — number */
   type: "number"
-  /** Числовое значение токена */
+  /** Numeric value of the token */
   value: number
 }
 
 /**
- * Токен для названия интервала времени.
+ * Time interval name token.
  *
- * Представляет единицу времени (год, месяц, неделя, день, час, минута, секунда, миллисекунда)
- * в токенизированной строке.
+ * Represents a time unit (year, month, week, day, hour, minute, second, millisecond)
+ * in a tokenized string.
  *
  * @example
  * ```typescript
  * const token: IntervalToken = {
  *   type: "interval",
- *   multiplier: intervals.hours.multiplier // 3_600_000 (1 час в миллисекундах)
+ *   multiplier: intervals.hours.multiplier // 3_600_000 (1 hour in milliseconds)
  * }
  * ```
  */
 export type IntervalToken = TokenBase & {
-  /** Тип токена - интервал */
+  /** Token type — interval */
   type: "interval"
-  /** Определение интервала с названиями и множителем */
+  /** Interval definition with names and multiplier */
   multiplier: number
 }
 
 /**
- * Токен для длительности в формате времени.
+ * Duration token in time format.
  *
- * Представляет длительность в формате MM:SS или HH:MM:SS.
- * Значение хранится в миллисекундах.
+ * Represents a duration in MM:SS or HH:MM:SS format.
+ * The value is stored in milliseconds.
  *
  * @example
  * ```typescript
- * // "10:30" (10 минут 30 секунд)
+ * // "10:30" (10 minutes 30 seconds)
  * const token1: DurationToken = {
  *   type: "duration",
- *   value: 10 * 60_000 + 30 * 1_000 // 630_000 мс
+ *   value: 10 * 60_000 + 30 * 1_000 // 630_000 ms
  * }
  *
- * // "1:30:45" (1 час 30 минут 45 секунд)
+ * // "1:30:45" (1 hour 30 minutes 45 seconds)
  * const token2: DurationToken = {
  *   type: "duration",
- *   value: 1 * 3_600_000 + 30 * 60_000 + 45 * 1_000 // 5_445_000 мс
+ *   value: 1 * 3_600_000 + 30 * 60_000 + 45 * 1_000 // 5_445_000 ms
  * }
  * ```
  */
 export type DurationToken = TokenBase & {
-  /** Тип токена - длительность */
+  /** Token type — duration */
   type: "duration"
-  /** Значение длительности в миллисекундах */
+  /** Duration value in milliseconds */
   value: number
 }
 
 /**
- * Объединенный тип всех возможных токенов.
+ * Union type of all possible tokens.
  *
- * Используется для представления результата токенизации строки.
+ * Used to represent the result of string tokenization.
  *
  * @example
  * ```typescript
@@ -132,9 +132,9 @@ export type DurationToken = TokenBase & {
 export type Token = DurationToken | IntervalToken | NumberToken | OperatorToken
 
 /**
- * Тип токена (дискриминант для определения конкретного типа токена).
+ * Token type (discriminant for determining the specific token type).
  *
- * Используется для проверки типа токена в switch-case или if-else конструкциях.
+ * Used for type checking in switch-case or if-else constructs.
  *
  * @example
  * ```typescript

@@ -1,13 +1,13 @@
 /**
- * Список поддерживаемых операторов для работы с временными интервалами.
+ * List of supported operators for working with time intervals.
  *
- * В настоящее время поддерживаются только арифметические операции сложения и вычитания.
+ * Currently only arithmetic addition and subtraction are supported.
  */
 export const operators = ["+", "-"] as const
 
 /**
- * Тип оператора.
+ * Operator type.
  *
- * Представляет один из поддерживаемых операторов из списка {@link operators}.
+ * Represents one of the supported operators from the {@link operators} list.
  */
 export type Operator = (typeof operators)[number]

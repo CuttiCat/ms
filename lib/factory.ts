@@ -5,20 +5,20 @@ import { parse } from "./parsing/parsing.js"
 // Types
 
 /**
- * Тип ключей форматтеров по умолчанию.
+ * Type of default formatter keys.
  *
- * Включает все ключи из реестра форматтеров по умолчанию:
+ * Includes all keys from the default formatter registry:
  * "short", "long", "iso", "colon", "number".
  */
 export type DefaultFormatterKeys = keyof typeof defaultFormatterRegistry
 
 /**
- * Опции для создания экземпляра функции `ms`.
+ * Options for creating an `ms` function instance.
  *
- * @template FormatterKeys - Тип ключей форматтеров (по умолчанию используется DefaultFormatterKeys).
+ * @template FormatterKeys - Type of formatter keys (defaults to DefaultFormatterKeys).
  *
- * @property formatters - Реестр форматтеров для преобразования миллисекунд в строки.
- * @property defaultFormat - Формат по умолчанию для форматирования чисел.
+ * @property formatters - Registry of formatters for converting milliseconds to strings.
+ * @property defaultFormat - Default format for formatting numbers.
  *
  * @example
  * ```typescript
@@ -38,11 +38,11 @@ export type CreateMsOptions<FormatterKeys extends string = DefaultFormatterKeys>
   }>
 
 /**
- * Опции для форматирования миллисекунд.
+ * Options for formatting milliseconds.
  *
- * @template FormatterKeys - Тип ключей форматтеров (по умолчанию используется DefaultFormatterKeys).
+ * @template FormatterKeys - Type of formatter keys (defaults to DefaultFormatterKeys).
  *
- * @property format - Ключ форматтера для использования при форматировании.
+ * @property format - Formatter key to use when formatting.
  *
  * @example
  * ```typescript
@@ -56,25 +56,25 @@ export type MsFormatOptions<FormatterKeys extends string = DefaultFormatterKeys>
   }>
 
 /**
- * Тип функции `ms` для работы с временными интервалами.
+ * Type of the `ms` function for working with time intervals.
  *
- * Функция может принимать либо число (миллисекунды) для форматирования,
- * либо строку для парсинга в миллисекунды.
+ * The function accepts either a number (milliseconds) for formatting,
+ * or a string to parse into milliseconds.
  *
- * @template FormatterKeys - Тип ключей форматтеров (по умолчанию используется DefaultFormatterKeys).
+ * @template FormatterKeys - Type of formatter keys (defaults to DefaultFormatterKeys).
  *
- * @param input - Число (миллисекунды) для форматирования или строка для парсинга.
- * @param options - Опции форматирования (используются только для числового ввода).
+ * @param input - A number (milliseconds) to format, or a string to parse.
+ * @param options - Formatting options (used only for numeric input).
  *
- * @returns Если входное значение - число, возвращает отформатированную строку.
- *          Если входное значение - строка, возвращает число (миллисекунды).
+ * @returns If the input is a number, returns a formatted string.
+ *          If the input is a string, returns a number (milliseconds).
  *
  * @example
  * ```typescript
- * // Парсинг строки в миллисекунды
+ * // Parse a string into milliseconds
  * ms("10h + 5min") // 36300000
  *
- * // Форматирование миллисекунд в строку
+ * // Format milliseconds into a string
  * ms(36300000) // "10h 5m"
  * ms(36300000, { format: "long" }) // "10 hours 5 minutes"
  * ```
@@ -87,20 +87,20 @@ export type Ms<FormatterKeys extends string = DefaultFormatterKeys> = <T extends
 // Constants
 
 /**
- * Формат по умолчанию для форматирования миллисекунд.
+ * Default format for formatting milliseconds.
  *
- * Используется формат "short" (например, "10h 5m").
+ * Uses the "short" format (e.g. "10h 5m").
  */
 export const defaultMsFormat = "short"
 
 // Functions
 
 /**
- * Создает экземпляр функции `ms` с настройками по умолчанию.
+ * Creates an `ms` function instance with default settings.
  *
- * Использует все форматтеры по умолчанию и формат "short".
+ * Uses all default formatters and the "short" format.
  *
- * @returns Функция `ms` с настройками по умолчанию.
+ * @returns An `ms` function with default settings.
  *
  * @example
  * ```typescript
@@ -112,13 +112,13 @@ export const defaultMsFormat = "short"
 export function createMs(): Ms
 
 /**
- * Создает экземпляр функции `ms` с указанными опциями.
+ * Creates an `ms` function instance with the specified options.
  *
- * @template FormatterKeys - Тип ключей форматтеров.
+ * @template FormatterKeys - Type of formatter keys.
  *
- * @param options - Опции для создания экземпляра функции `ms`.
+ * @param options - Options for creating an `ms` function instance.
  *
- * @returns Функция `ms` с кастомными настройками.
+ * @returns An `ms` function with custom settings.
  *
  * @example
  * ```typescript
@@ -137,15 +137,15 @@ export function createMs<FormatterKeys extends string = DefaultFormatterKeys>(
 ): Ms<FormatterKeys>
 
 /**
- * Создает экземпляр функции `ms` с автоматическим выводом типов из объекта форматтеров.
+ * Creates an `ms` function instance with automatic type inference from the formatters object.
  *
- * Типы ключей форматтеров автоматически выводятся из переданного объекта `formatters`.
+ * Formatter key types are automatically inferred from the provided `formatters` object.
  *
- * @template Formatters - Тип объекта форматтеров (по умолчанию используется defaultFormatterRegistry).
+ * @template Formatters - Type of the formatters object (defaults to defaultFormatterRegistry).
  *
- * @param options - Опции для создания экземпляра функции `ms`.
+ * @param options - Options for creating an `ms` function instance.
  *
- * @returns Функция `ms` с типами, выведенными из объекта форматтеров.
+ * @returns An `ms` function with types inferred from the formatters object.
  *
  * @example
  * ```typescript
@@ -157,7 +157,7 @@ export function createMs<FormatterKeys extends string = DefaultFormatterKeys>(
  *   defaultFormat: "format1",
  * })
  *
- * // TypeScript автоматически выводит типы "format1" | "format2"
+ * // TypeScript automatically infers "format1" | "format2"
  * customMs(1000, { format: "format1" }) // "format1:1000"
  * customMs(1000, { format: "format2" }) // "format2:1000"
  * ```
@@ -188,7 +188,7 @@ export function createMs<
   ): T extends number ? string : number => {
     switch (typeof input) {
       case "number": {
-        // Валидация числового ввода
+        // Validate numeric input
         if (!Number.isFinite(input))
           throw new Error(
             `Invalid number: ${input}. Expected finite number, got ${Number.isNaN(input) ? "NaN" : input === Number.POSITIVE_INFINITY ? "Infinity" : "-Infinity"}`

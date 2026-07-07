@@ -3,20 +3,20 @@ import { operators, type Operator } from "./operators.js"
 import type { Token, TokenLocation } from "./types.js"
 
 /**
- * Регулярное выражение для парсинга чисел.
- * Поддерживает:
- * - Целые числа: `123`
- * - Десятичные дроби: `123.456`, `.42`
- * - Научную нотацию: `12e3`, `12e+3`, `12e-3`, `1.5e2`
+ * Regular expression for parsing numbers.
+ * Supports:
+ * - Integers: `123`
+ * - Decimal fractions: `123.456`, `.42`
+ * - Scientific notation: `12e3`, `12e+3`, `12e-3`, `1.5e2`
  */
 const rawNumberPattern = "(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e(?:\\+|-)?\\d+)?"
 const numberPatternName = "number"
 const numberPattern = `(?<${numberPatternName}>${rawNumberPattern})`
 
 /**
- * Регулярное выражение для парсинга названий интервалов.
- * Использует negative lookbehind/lookahead для предотвращения частичных совпадений
- * (например, чтобы "ms" не совпадало внутри "milliseconds").
+ * Regular expression for parsing interval names.
+ * Uses negative lookbehind/lookahead to prevent partial matches
+ * (e.g. so "ms" does not match inside "milliseconds").
  */
 const rawIntervalNamePattern = Object.values(intervals)
   .flatMap(interval => interval.names)
@@ -26,37 +26,37 @@ const intervalNamePatternName = "intervalName"
 const intervalNamePattern = `(?<${intervalNamePatternName}>${rawIntervalNamePattern})`
 
 /**
- * Регулярное выражение для парсинга операторов.
- * Поддерживает: `+`, `-`
+ * Regular expression for parsing operators.
+ * Supports: `+`, `-`
  */
 const rawOperatorPattern = `[${operators.map(op => `\\${op}`).join("")}]`
 const operatorPatternName = "operator"
 const operatorPattern = `(?<${operatorPatternName}>${rawOperatorPattern})`
 
 /**
- * Регулярное выражение для парсинга длительности в формате времени.
- * Поддерживает форматы:
- * - MM:SS: `10:30` (10 минут 30 секунд)
- * - HH:MM:SS: `1:30:45` (1 час 30 минут 45 секунд)
- * - С десятичными дробями: `1.5:2.5:3.5`
+ * Regular expression for parsing durations in time format.
+ * Supports formats:
+ * - MM:SS: `10:30` (10 minutes 30 seconds)
+ * - HH:MM:SS: `1:30:45` (1 hour 30 minutes 45 seconds)
+ * - With decimal fractions: `1.5:2.5:3.5`
  */
 const rawDurationPattern = `${rawNumberPattern}:${rawNumberPattern}(?::${rawNumberPattern})?`
 const durationPatternName = "duration"
 const durationPattern = `(?<${durationPatternName}>${rawDurationPattern})`
 
 /**
- * Регулярное выражение для парсинга пробельных символов.
- * Пробелы игнорируются в результате токенизации.
+ * Regular expression for parsing whitespace characters.
+ * Whitespace is ignored in the tokenization result.
  */
 const rawWhitespacePattern = "\\s+"
 const whitespacePatternName = "whitespace"
 const whitespacePattern = `(?<${whitespacePatternName}>${rawWhitespacePattern})`
 
 /**
- * Объединенное регулярное выражение для всех типов токенов.
- * Порядок важен: более специфичные паттерны (duration) должны идти первыми,
- * чтобы избежать неправильного распознавания (например, "10:00" должно быть
- * duration, а не number + operator + number).
+ * Combined regular expression for all token types.
+ * Order matters: more specific patterns (duration) must come first
+ * to avoid incorrect recognition (e.g. "10:00" should be
+ * duration, not number + operator + number).
  */
 const pattern = [
   durationPattern,
@@ -67,39 +67,39 @@ const pattern = [
 ].join("|")
 
 /**
- * Скомпилированное регулярное выражение с флагами:
- * - `i`: case-insensitive (регистронезависимый поиск)
- * - `y`: sticky (поиск начинается с позиции lastIndex)
+ * Compiled regular expression with flags:
+ * - `i`: case-insensitive
+ * - `y`: sticky (search starts at lastIndex position)
  */
 const regex = new RegExp(pattern, "iy")
 
 /**
- * Токенизирует входную строку, разбивая её на последовательность токенов.
+ * Tokenizes an input string, splitting it into a sequence of tokens.
  *
- * Функция использует итеративный подход с sticky regex для последовательного
- * парсинга строки слева направо. Каждый найденный токен добавляется в результирующий
- * массив, пробельные символы игнорируются.
+ * Uses an iterative approach with a sticky regex to parse the string
+ * sequentially from left to right. Each found token is added to the result
+ * array; whitespace characters are ignored.
  *
- * @param input - Входная строка для токенизации
- * @returns Массив токенов, представляющих структурированное содержимое строки
- * @throws {Error} Если в строке обнаружен неожиданный символ или токен
+ * @param input - Input string to tokenize
+ * @returns Array of tokens representing the structured content of the string
+ * @throws {Error} If an unexpected character or token is found in the string
  *
  * @example
  * ```typescript
- * // Простые токены
+ * // Simple tokens
  * tokenize("10") // [{ type: "number", value: 10 }]
  * tokenize("h") // [{ type: "interval", multiplier: intervals.hours.multiplier }]
  * tokenize("+") // [{ type: "operator", operator: "+" }]
  *
- * // Комбинации токенов
+ * // Token combinations
  * tokenize("10h") // [{ type: "number", value: 10 }, { type: "interval", multiplier: intervals.hours.multiplier }]
  * tokenize("10 + 20") // [{ type: "number", value: 10 }, { type: "operator", operator: "+" }, { type: "number", value: 20 }]
  *
- * // Длительность
- * tokenize("10:30") // [{ type: "duration", value: 630_000 }] // 10 минут 30 секунд
- * tokenize("1:30:45") // [{ type: "duration", value: 5_445_000 }] // 1 час 30 минут 45 секунд
+ * // Duration
+ * tokenize("10:30") // [{ type: "duration", value: 630_000 }] // 10 minutes 30 seconds
+ * tokenize("1:30:45") // [{ type: "duration", value: 5_445_000 }] // 1 hour 30 minutes 45 seconds
  *
- * // Сложные выражения
+ * // Complex expressions
  * tokenize("1h + 2min - 30s")
  * // [
  * //   { type: "number", value: 1 }, { type: "interval", multiplier: intervals.hours.multiplier },
@@ -114,20 +114,20 @@ export function tokenize(input: string): Token[] {
   const tokens: Token[] = []
   let index = 0
 
-  // Итеративно парсим строку слева направо
+  // Iteratively parse the string from left to right
   while (index < input.length) {
-    // Устанавливаем начальную позицию для sticky regex
+    // Set the starting position for the sticky regex
     regex.lastIndex = index
 
     const match = regex.exec(input)
 
-    // Проверяем, что совпадение найдено и начинается с текущей позиции
+    // Verify that a match was found and starts at the current position
     if (!match || match.index !== index)
       throw new Error(`Unexpected token at position ${index}: "${input.slice(index)}"`)
 
     const groups = match.groups ?? {}
 
-    // Обрабатываем найденный токен
+    // Process the found token
     for (const [key, value] of Object.entries(groups)) {
       if (value == null) continue
 
@@ -143,7 +143,7 @@ export function tokenize(input: string): Token[] {
         case numberPatternName: {
           const numValue = Number(value)
 
-          // Проверяем валидность числа (regex должен гарантировать, но проверяем на всякий случай)
+          // Validate the number (regex should guarantee this, but check just in case)
           if (Number.isNaN(numValue)) throw new Error(`Invalid number: ${value}`)
 
           tokens.push({
@@ -156,14 +156,14 @@ export function tokenize(input: string): Token[] {
         }
 
         case intervalNamePatternName: {
-          // Находим соответствующий интервал по названию
-          // Порядок в intervals важен для разрешения конфликтов (например, "m" для месяцев и минут)
-          // Используем find() с первым совпадением, поэтому более специфичные интервалы должны идти первыми
+          // Find the matching interval by name
+          // Order in intervals matters for resolving conflicts (e.g. "m" for months and minutes)
+          // Uses find() with first match, so more specific intervals must come first
           const interval = Object.values(intervals).find(i => i.names.includes(value))
 
           if (interval == null) {
-            // Это не должно произойти, так как regex уже проверил валидность названия
-            // Но добавляем проверку для лучшей диагностики ошибок
+            // This should not happen, as the regex already validated the name
+            // But we add a check for better error diagnostics
             throw new Error(`Interval not found for name: ${value}`)
           }
 
@@ -177,18 +177,18 @@ export function tokenize(input: string): Token[] {
         }
 
         case durationPatternName: {
-          // Парсим длительность в формате MM:SS или HH:MM:SS
+          // Parse duration in MM:SS or HH:MM:SS format
           const splittedValue = value.split(":").map(Number)
 
-          // Проверяем, что все значения валидны (не NaN)
+          // Verify that all values are valid (not NaN)
           if (splittedValue.some(v => Number.isNaN(v)))
             throw new Error(`Invalid duration format: ${value}`)
 
-          // Если 3 части - это HH:MM:SS, иначе MM:SS (добавляем 0 для часов)
+          // If 3 parts — HH:MM:SS, otherwise MM:SS (add 0 for hours)
           const [hours = 0, minutes = 0, seconds = 0] =
             splittedValue.length === 3 ? splittedValue : [0, ...splittedValue]
 
-          // Преобразуем в миллисекунды используя multipliers из intervals
+          // Convert to milliseconds using multipliers from intervals
           const parsedValue =
             hours * intervals.hours.multiplier +
             minutes * intervals.minutes.multiplier +
@@ -204,28 +204,28 @@ export function tokenize(input: string): Token[] {
         }
 
         case whitespacePatternName:
-          // Пробельные символы игнорируются
+          // Whitespace is ignored
           break
 
         default:
           throw new Error(`Invalid token group: ${key}`)
       }
 
-      // Обрабатываем только первое найденное совпадение
+      // Process only the first matched group
       break
     }
 
-    // Перемещаемся к следующей позиции после обработанного токена
+    // Move to the next position after the processed token
     index += match[0].length
   }
 
   return tokens
 
   /**
-   * Создает объект местоположения токена в исходной строке.
+   * Creates a token location object in the source string.
    *
-   * @param match - Результат совпадения регулярного выражения
-   * @returns Объект TokenLocation с информацией о местоположении токена
+   * @param match - Regular expression match result
+   * @returns TokenLocation object with token location information
    */
   function getLocation(match: RegExpMatchArray): TokenLocation {
     return {
