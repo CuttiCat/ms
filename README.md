@@ -19,7 +19,8 @@ The library provides a single `ms` function that:
 - **Parses** string duration representations into milliseconds
 - **Formats** milliseconds into various string formats
 
-Supports intervals (y, yr, mo, w, d, h, min, s, ms), operations (+/-), time formats (MM:SS, HH:MM:SS), and numbers in scientific notation.
+Supports intervals (y, yr, mo, w, d, h, min, s, ms), operations (+/-), time formats (MM:SS,
+HH:MM:SS), and numbers in scientific notation.
 
 ## Installation
 
@@ -51,7 +52,7 @@ ms(36_300_000, { format: "number" }) // "36300000"
 This library is an extended alternative to the popular [ms](https://github.com/vercel/ms) package:
 
 | Feature | ms | @cutticat/ms |
-| :-------------: | :--: | :------------: |
+| :---: | :---: | :---: |
 | Simple parsing ("2 days") | ✅ | ✅ |
 | Arithmetic ("10h + 5min", "1d - 30min") | ❌ | ✅ |
 | MM:SS / HH:MM:SS format ("1:30:45") | ❌ | ✅ |
