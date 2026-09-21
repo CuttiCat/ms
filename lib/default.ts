@@ -16,6 +16,7 @@ import { createMs } from "./factory.js"
  * **Number formatting:**
  * - Uses the "short" format by default (e.g. "10h 5m")
  * - Available formats: "short", "long", "iso", "colon", "number"
+ * - Extra options besides `format` are forwarded to the formatter (`precision` for `short`)
  *
  * @param input - A number (milliseconds) to format, or a string to parse.
  * @param options - Formatting options (used only for numeric input).
@@ -24,6 +25,7 @@ import { createMs } from "./factory.js"
  *          If the input is a string, returns a number (milliseconds).
  *
  * @throws {Error} If the provided number is not finite (NaN, Infinity, -Infinity).
+ * @throws {Error} If `precision` is not a non-negative integer.
  * @throws {Error} If the specified formatter is not found in the registry.
  * @throws {Error} If the input type is neither a number nor a string.
  * @throws {Error} If the string cannot be parsed (unexpected token, unexpected end of string).
@@ -44,6 +46,7 @@ import { createMs } from "./factory.js"
  * ms(36300000, { format: "iso" }) // "PT10H5M"
  * ms(36300000, { format: "colon" }) // "10:05:00"
  * ms(36300000, { format: "number" }) // "36300000"
+ * ms(123.5, { precision: 1 }) // "123.5ms"
  * ```
  */
 export const ms = createMs()

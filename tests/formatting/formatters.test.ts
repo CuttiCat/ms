@@ -1,6 +1,6 @@
-import { test } from "node:test"
 import assert from "node:assert"
-import { formatShort, formatLong, formatIso, formatColon } from "@/formatting/formatters.js"
+import { test } from "node:test"
+import { formatColon, formatIso, formatLong, formatShort } from "@/formatting/formatters.js"
 import { intervals } from "@/parsing/lexis/intervals.js"
 
 test("formatShort formats basic intervals", () => {
@@ -46,6 +46,40 @@ test("formatShort formats large values", () => {
 test("formatShort formats decimal milliseconds", () => {
   assert.strictEqual(formatShort(1_500), "1s 500ms")
   assert.strictEqual(formatShort(500), "500ms")
+})
+
+test("formatShort truncates fractional milliseconds by default", () => {
+  assert.strictEqual(formatShort(123.5), "123ms")
+  assert.strictEqual(formatShort(0.4), "0ms")
+  assert.strictEqual(formatShort(1_500.5), "1s 500ms")
+})
+
+test("formatShort respects precision for leftover milliseconds", () => {
+  assert.strictEqual(formatShort(123.5, { precision: 1 }), "123.5ms")
+  assert.strictEqual(formatShort(123, { precision: 1 }), "123.0ms")
+  assert.strictEqual(formatShort(0.4, { precision: 1 }), "0.4ms")
+  assert.strictEqual(formatShort(0.04, { precision: 1 }), "0.0ms")
+  assert.strictEqual(formatShort(123.456, { precision: 2 }), "123.46ms")
+  assert.strictEqual(formatShort(1_500.5, { precision: 1 }), "1s 500.5ms")
+  assert.strictEqual(formatShort(999.95, { precision: 1 }), "1000.0ms")
+  assert.strictEqual(formatShort(0.05, { precision: 1 }), "0.1ms")
+})
+
+test("formatShort with precision 0 matches the default", () => {
+  assert.strictEqual(formatShort(123.5, { precision: 0 }), formatShort(123.5))
+  assert.strictEqual(formatShort(0.4, { precision: 0 }), "0ms")
+})
+
+test("formatShort handles negative values with precision", () => {
+  assert.strictEqual(formatShort(-123.5, { precision: 1 }), "-123.5ms")
+  assert.strictEqual(formatShort(-1_500.5, { precision: 1 }), "-1s 500.5ms")
+  assert.strictEqual(formatShort(-0.04, { precision: 1 }), "-0.0ms")
+})
+
+test("formatShort throws for invalid precision", () => {
+  assert.throws(() => formatShort(1, { precision: -1 }), /Invalid precision/)
+  assert.throws(() => formatShort(1, { precision: 1.5 }), /Invalid precision/)
+  assert.throws(() => formatShort(1, { precision: Number.NaN }), /Invalid precision/)
 })
 
 test("formatLong formats basic intervals", () => {

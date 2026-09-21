@@ -1,6 +1,6 @@
-import { test } from "node:test"
 import assert from "node:assert"
-import { ms, createMs } from "@/index.js"
+import { test } from "node:test"
+import { ms } from "@/default.js"
 import { intervals } from "@/parsing/lexis/intervals.js"
 
 test("ms parses string input", () => {
@@ -25,6 +25,23 @@ test("ms formats number with custom format", () => {
   assert.strictEqual(ms(5_445_000, { format: "iso" }), "PT1H30M45S")
   assert.strictEqual(ms(630_000, { format: "colon" }), "10:30")
   assert.strictEqual(ms(36_300_000, { format: "number" }), "36300000")
+})
+
+test("ms forwards formatter options", () => {
+  assert.strictEqual(ms(123.5), "123ms")
+  assert.strictEqual(ms(123.5, { precision: 1 }), "123.5ms")
+  assert.strictEqual(ms(123.5, { format: "short", precision: 1 }), "123.5ms")
+  assert.strictEqual(ms(1_500.5, { precision: 1 }), "1s 500.5ms")
+})
+
+test("ms ignores precision in formatters that do not read it", () => {
+  assert.strictEqual(ms(5_445_000, { format: "iso", precision: 1 }), "PT1H30M45S")
+  assert.strictEqual(ms(123.5, { format: "number", precision: 1 }), "123.5")
+})
+
+test("ms throws for invalid precision", () => {
+  assert.throws(() => ms(1, { precision: -1 }), /Invalid precision/)
+  assert.throws(() => ms(1, { precision: 0.5 }), /Invalid precision/)
 })
 
 test("ms handles edge cases for string input", () => {
@@ -73,58 +90,6 @@ test("ms throws error for non-finite numbers", () => {
   assert.throws(() => ms(Infinity), /Invalid number.*Infinity/)
   assert.throws(() => ms(-Infinity), /Invalid number.*-Infinity/)
   assert.throws(() => ms(NaN), /Invalid number.*NaN/)
-})
-
-test("createMs creates default instance", () => {
-  const customMs = createMs()
-  assert.strictEqual(typeof customMs, "function")
-  assert.strictEqual(customMs("10h + 5min"), 36_300_000)
-  assert.strictEqual(customMs(36_300_000), "10h 5m")
-})
-
-test("createMs creates instance with custom default format", () => {
-  const customMs = createMs({ defaultFormat: "long" })
-  assert.strictEqual(customMs(36_300_000), "10 hours 5 minutes")
-  assert.strictEqual(customMs(5_445_000), "1 hour 30 minutes 45 seconds")
-})
-
-test("createMs creates instance with custom formatters", () => {
-  const customMs = createMs({
-    formatters: {
-      custom: (ms: number) => `custom:${ms}`,
-      short: (ms: number) => `${ms}ms`,
-    },
-    defaultFormat: "custom",
-  })
-
-  assert.strictEqual(customMs(36_300_000), "custom:36300000")
-  assert.strictEqual(customMs(36_300_000, { format: "short" }), "36300000ms")
-})
-
-test("createMs throws error for invalid formatter", () => {
-  const customMs = createMs({
-    formatters: {
-      short: (ms: number) => `${ms}ms`,
-    },
-    defaultFormat: "short",
-  })
-
-  // @ts-expect-error - testing invalid formatter name
-  assert.throws(() => customMs(36_300_000, { format: "nonexistent" }), /Formatter not found/)
-})
-
-test("createMs preserves type safety", () => {
-  const customMs = createMs({
-    formatters: {
-      format1: (ms: number) => `format1:${ms}`,
-      format2: (ms: number) => `format2:${ms}`,
-    },
-    defaultFormat: "format1",
-  })
-
-  // TypeScript should verify that format exists
-  assert.strictEqual(customMs(1000, { format: "format1" }), "format1:1000")
-  assert.strictEqual(customMs(1000, { format: "format2" }), "format2:1000")
 })
 
 test("ms handles all supported formats", () => {
@@ -180,18 +145,6 @@ test("ms handles duration formats", () => {
   assert.strictEqual(ms("10:30"), 630_000) // 10 minutes 30 seconds
   assert.strictEqual(ms("1:30:45"), 5_445_000) // 1 hour 30 minutes 45 seconds
   assert.strictEqual(ms("0:30"), 30_000) // 30 seconds
-})
-
-test("createMs with empty options uses defaults", () => {
-  const customMs = createMs({})
-  assert.strictEqual(customMs(36_300_000), "10h 5m") // default format is "short"
-})
-
-test("createMs with partial options", () => {
-  const customMs = createMs({
-    defaultFormat: "long",
-  })
-  assert.strictEqual(customMs(36_300_000), "10 hours 5 minutes")
 })
 
 test("ms is consistent between parse and format", () => {

@@ -11,13 +11,23 @@
 ## Overview
 
 `@cutticat/ms` is a library for detecting contact type (email/phone), normalization, and formatting.
-Built as an ESM module via tsdown. Source in `lib/`, tests in `tests/`, artifacts in `dist/`.
+Built as an ESM module via tsdown. Source in `lib/`, tests in `tests/` (mirroring `lib/`),
+artifacts in `dist/`.
 
 ## Root directory
 
 - `ms/`
   - `lib/` — Library source code
-  - `tests/` — Tests
+  - `tests/` — Tests mirroring `lib/` (same folders, `*.test.ts` suffix)
+    - `default.test.ts` — default `ms` export
+    - `factory.test.ts` — `createMs`
+    - `formatting/`
+      - `formatters.test.ts`
+    - `parsing/`
+      - `lexis/`
+        - `tokenization.test.ts`
+      - `syntax/`
+        - `analysis.test.ts`
   - `documents/` — Documentation (SCRIPTS.md, STYLE_GUIDE.md, STRUCTURE.md)
   - `dist/` — Build artifacts (generated)
   - `package.json`

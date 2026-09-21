@@ -1,8 +1,8 @@
-import { test } from "node:test"
 import assert from "node:assert"
+import { test } from "node:test"
+import { intervals } from "@/parsing/lexis/intervals.js"
 import { tokenize } from "@/parsing/lexis/tokenization.js"
 import type { Token } from "@/parsing/lexis/types.js"
-import { intervals } from "@/parsing/lexis/intervals.js"
 import { analyze } from "@/parsing/syntax/analysis.js"
 
 test("analyze returns zero duration for empty tokens", () => {

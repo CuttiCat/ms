@@ -1,7 +1,7 @@
-import { test } from "node:test"
 import assert from "node:assert"
-import { tokenize } from "@/parsing/lexis/tokenization.js"
+import { test } from "node:test"
 import { intervals } from "@/parsing/lexis/intervals.js"
+import { tokenize } from "@/parsing/lexis/tokenization.js"
 import type { Token } from "@/parsing/lexis/types.js"
 
 /**
