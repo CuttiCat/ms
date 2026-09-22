@@ -1,6 +1,13 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { createMs } from "@/factory.js"
+import {
+  createMs,
+  type EmptyFormatterOptions,
+  type FormatterOptionsOf,
+  type MsFormatOptions,
+} from "@/factory.js"
+import type { FormatShortOptions } from "@/formatting/formatters/short.js"
+import type { DefaultFormatterRegistry } from "@/formatting/types.js"
 
 test("createMs creates default instance", () => {
   const customMs = createMs()
@@ -77,3 +84,30 @@ test("createMs with partial options", () => {
   })
   assert.strictEqual(customMs(36_300_000), "10 hours 5 minutes")
 })
+
+test("createMs types options per formatter", () => {
+  const isoMs = createMs({ defaultFormat: "iso" })
+  assert.strictEqual(isoMs(3_600_000), "PT1H")
+  // @ts-expect-error — iso has no precision
+  isoMs(123.5, { precision: 1 })
+
+  const labeled = createMs({
+    formatters: {
+      labeled: (n: number, options?: { unit?: string | undefined }) =>
+        `${n}${options?.unit ?? "ms"}`,
+    },
+    defaultFormat: "labeled",
+  })
+
+  assert.strictEqual(labeled(100, { unit: "ms" }), "100ms")
+  // @ts-expect-error — labeled does not take precision
+  labeled(100, { precision: 1 })
+})
+
+export type FactoryTypeCases = [
+  Expect<FormatterOptionsOf<DefaultFormatterRegistry["short"]>, FormatShortOptions>,
+  Expect<FormatterOptionsOf<DefaultFormatterRegistry["iso"]>, EmptyFormatterOptions>,
+  Expect<MsFormatOptions<DefaultFormatterRegistry, "short">["precision"], number | undefined>,
+]
+
+type Expect<Actual extends Expected, Expected> = Actual

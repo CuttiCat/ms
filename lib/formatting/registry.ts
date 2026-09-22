@@ -1,13 +1,10 @@
-import { formatColon, formatIso, formatLong, formatNumber, formatShort } from "./formatters.js"
-
-/**
- * Formatter registry type.
- *
- * Maps formatter keys to functions that convert milliseconds to a string.
- *
- * @template T - String keys of formatters (e.g. "short" | "long" | "iso")
- */
-export type FormatterRegistry<T extends string = string> = Record<T, (ms: number) => string>
+import {
+  formatColon,
+  formatIso,
+  formatLong,
+  formatNumber,
+  formatShort,
+} from "./formatters/index.js"
 
 /**
  * Default formatter registry.
@@ -20,4 +17,4 @@ export const defaultFormatterRegistry = {
   iso: formatIso,
   colon: formatColon,
   number: formatNumber,
-} satisfies FormatterRegistry
+} as const

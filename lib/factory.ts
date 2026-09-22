@@ -1,5 +1,12 @@
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
-import { defaultFormatterRegistry, type FormatterRegistry } from "./formatting/registry.js"
+import { defaultFormatterRegistry } from "./formatting/registry.js"
+import type {
+  DefaultFormatterRegistry,
+  EmptyFormatterOptions,
+  Formatter,
+  FormatterOptionsOf,
+  FormatterRegistry,
+} from "./formatting/types.js"
 import { parse } from "./parsing/parsing.js"
 
 // Types
@@ -10,12 +17,27 @@ import { parse } from "./parsing/parsing.js"
  * Includes all keys from the default formatter registry:
  * "short", "long", "iso", "colon", "number".
  */
-export type DefaultFormatterKeys = keyof typeof defaultFormatterRegistry
+export type DefaultFormatterKeys = keyof DefaultFormatterRegistry
+
+/**
+ * Registry object accepted by {@link createMs}.
+ *
+ * Each value must be a {@link Formatter}. Option shapes are taken from the
+ * actual functions, not from {@link FormatterRegistry}.
+ *
+ * @template Formatters - Map of formatter keys to formatter functions
+ */
+export type CreateMsFormatters<Formatters> = {
+  [K in keyof Formatters]: Formatter
+}
+
+type FormatterKey<Formatters> = Extract<keyof Formatters, string>
 
 /**
  * Options for creating an `ms` function instance.
  *
- * @template FormatterKeys - Type of formatter keys (defaults to DefaultFormatterKeys).
+ * @template Formatters - Registry of formatter functions
+ * @template DefaultFormat - Default formatter key when `format` is omitted
  *
  * @property formatters - Registry of formatters for converting milliseconds to strings.
  * @property defaultFormat - Default format for formatting numbers.
@@ -31,29 +53,38 @@ export type DefaultFormatterKeys = keyof typeof defaultFormatterRegistry
  * })
  * ```
  */
-export type CreateMsOptions<FormatterKeys extends string = DefaultFormatterKeys> =
-  FullyUndefinable<{
-    formatters: FormatterRegistry<FormatterKeys>
-    defaultFormat: FormatterKeys
-  }>
+export type CreateMsOptions<
+  Formatters extends CreateMsFormatters<Formatters> = DefaultFormatterRegistry,
+  DefaultFormat extends FormatterKey<Formatters> = FormatterKey<Formatters>,
+> = FullyUndefinable<{
+  formatters: Formatters
+  defaultFormat: DefaultFormat
+}>
 
 /**
  * Options for formatting milliseconds.
  *
- * @template FormatterKeys - Type of formatter keys (defaults to DefaultFormatterKeys).
+ * `format` selects a formatter. Remaining fields are that formatter's options,
+ * inferred from its second parameter. When `K` is omitted, the type is a
+ * discriminated union over every key in `Formatters`.
  *
- * @property format - Formatter key to use when formatting.
+ * @template Formatters - Registry of formatter functions
+ * @template K - Formatter key (defaults to every key in `Formatters`)
  *
  * @example
  * ```typescript
  * ms(3600000, { format: "long" }) // "1 hour"
  * ms(3600000, { format: "iso" }) // "PT1H"
+ * ms(123.5, { precision: 1 }) // "123.5ms"
  * ```
  */
-export type MsFormatOptions<FormatterKeys extends string = DefaultFormatterKeys> =
-  FullyUndefinable<{
-    format: FormatterKeys
-  }>
+export type MsFormatOptions<
+  Formatters extends CreateMsFormatters<Formatters> = DefaultFormatterRegistry,
+  K extends FormatterKey<Formatters> = FormatterKey<Formatters>,
+> =
+  K extends FormatterKey<Formatters>
+    ? FullyUndefinable<{ format: K }> & FormatterOptionsOf<Formatters[K]>
+    : never
 
 /**
  * Type of the `ms` function for working with time intervals.
@@ -61,28 +92,32 @@ export type MsFormatOptions<FormatterKeys extends string = DefaultFormatterKeys>
  * The function accepts either a number (milliseconds) for formatting,
  * or a string to parse into milliseconds.
  *
- * @template FormatterKeys - Type of formatter keys (defaults to DefaultFormatterKeys).
+ * Numeric calls take {@link MsFormatOptions} for a single formatter key `K`.
+ * `K` defaults to `DefaultFormat`, so omitted `format` uses that formatter's
+ * options. Passing `{ format: "iso" }` infers `K` as `"iso"` and drops
+ * `precision`.
  *
- * @param input - A number (milliseconds) to format, or a string to parse.
- * @param options - Formatting options (used only for numeric input).
- *
- * @returns If the input is a number, returns a formatted string.
- *          If the input is a string, returns a number (milliseconds).
+ * @template Formatters - Registry of formatter functions
+ * @template DefaultFormat - Formatter used when `format` is omitted
  *
  * @example
  * ```typescript
- * // Parse a string into milliseconds
  * ms("10h + 5min") // 36300000
- *
- * // Format milliseconds into a string
  * ms(36300000) // "10h 5m"
  * ms(36300000, { format: "long" }) // "10 hours 5 minutes"
+ * ms(123.5, { precision: 1 }) // "123.5ms"
  * ```
  */
-export type Ms<FormatterKeys extends string = DefaultFormatterKeys> = <T extends number | string>(
-  input: T,
-  options?: T extends number ? MsFormatOptions<FormatterKeys> : undefined
-) => T extends number ? string : number
+export type Ms<
+  Formatters extends CreateMsFormatters<Formatters> = DefaultFormatterRegistry,
+  DefaultFormat extends FormatterKey<Formatters> = FormatterKey<Formatters>,
+> = {
+  (input: string, options?: undefined): number
+  <K extends FormatterKey<Formatters> = DefaultFormat>(
+    input: number,
+    options?: MsFormatOptions<Formatters, K>
+  ): string
+}
 
 // Constants
 
@@ -109,39 +144,16 @@ export const defaultMsFormat = "short"
  * ms(36000000) // "10h"
  * ```
  */
-export function createMs(): Ms
-
-/**
- * Creates an `ms` function instance with the specified options.
- *
- * @template FormatterKeys - Type of formatter keys.
- *
- * @param options - Options for creating an `ms` function instance.
- *
- * @returns An `ms` function with custom settings.
- *
- * @example
- * ```typescript
- * const customMs = createMs({
- *   formatters: {
- *     custom: (ms) => `${ms}ms`,
- *   },
- *   defaultFormat: "custom",
- * })
- *
- * customMs(1000) // "1000ms"
- * ```
- */
-export function createMs<FormatterKeys extends string = DefaultFormatterKeys>(
-  options: DeepReadonly<CreateMsOptions<FormatterKeys>>
-): Ms<FormatterKeys>
+export function createMs(): Ms<DefaultFormatterRegistry, "short">
 
 /**
  * Creates an `ms` function instance with automatic type inference from the formatters object.
  *
- * Formatter key types are automatically inferred from the provided `formatters` object.
+ * Formatter keys and option shapes are inferred from `formatters`. `defaultFormat`
+ * is the formatter used when `format` is omitted on a numeric call.
  *
- * @template Formatters - Type of the formatters object (defaults to defaultFormatterRegistry).
+ * @template Formatters - Type of the formatters object.
+ * @template DefaultFormat - Default formatter key.
  *
  * @param options - Options for creating an `ms` function instance.
  *
@@ -157,35 +169,28 @@ export function createMs<FormatterKeys extends string = DefaultFormatterKeys>(
  *   defaultFormat: "format1",
  * })
  *
- * // TypeScript automatically infers "format1" | "format2"
  * customMs(1000, { format: "format1" }) // "format1:1000"
  * customMs(1000, { format: "format2" }) // "format2:1000"
  * ```
  */
 export function createMs<
-  Formatters extends FormatterRegistry<string> = typeof defaultFormatterRegistry,
->(
-  options?: DeepReadonly<{
-    formatters?: Formatters
-    defaultFormat?: keyof Formatters & string
-  }>
-): Ms<Extract<keyof Formatters, string>>
+  Formatters extends CreateMsFormatters<Formatters> = DefaultFormatterRegistry,
+  DefaultFormat extends FormatterKey<Formatters> = FormatterKey<Formatters>,
+>(options: DeepReadonly<CreateMsOptions<Formatters, DefaultFormat>>): Ms<Formatters, DefaultFormat>
 
 export function createMs<
-  Formatters extends FormatterRegistry<string> = typeof defaultFormatterRegistry,
+  Formatters extends CreateMsFormatters<Formatters> = DefaultFormatterRegistry,
+  DefaultFormat extends FormatterKey<Formatters> = FormatterKey<Formatters>,
 >({
   formatters = defaultFormatterRegistry as unknown as Formatters,
-  defaultFormat = defaultMsFormat,
-}: DeepReadonly<{
-  formatters?: Formatters
-  defaultFormat?: keyof Formatters & string
-}> = {}): Ms<Extract<keyof Formatters, string>> {
-  type FormatterKeys = Extract<keyof Formatters, string>
+  defaultFormat = defaultMsFormat as unknown as DefaultFormat,
+}: DeepReadonly<CreateMsOptions<Formatters, DefaultFormat>> = {}): Ms<Formatters, DefaultFormat> {
+  const registry = formatters as Formatters
 
-  return <T extends number | string>(
-    input: T,
-    options?: T extends number ? MsFormatOptions<FormatterKeys> : undefined
-  ): T extends number ? string : number => {
+  const ms: Ms<Formatters, DefaultFormat> = ((
+    input: number | string,
+    options?: MsFormatOptions<Formatters>
+  ): number | string => {
     switch (typeof input) {
       case "number": {
         // Validate numeric input
@@ -194,19 +199,30 @@ export function createMs<
             `Invalid number: ${input}. Expected finite number, got ${Number.isNaN(input) ? "NaN" : input === Number.POSITIVE_INFINITY ? "Infinity" : "-Infinity"}`
           )
 
-        const format = (options?.format ?? defaultFormat) as FormatterKeys
-        const formatter = formatters[format]
+        const { format: formatKey, ...formatterOptions } = options ?? {}
+        const format = (formatKey ?? defaultFormat) as FormatterKey<Formatters>
+        const formatter = registry[format]
 
         if (formatter == null) throw new Error(`Formatter not found: ${format}`)
 
-        return formatter(input) as T extends number ? string : number
+        return formatter(input, formatterOptions as never)
       }
 
       case "string":
-        return parse(input) as T extends number ? string : number
+        return parse(input)
 
       default:
         throw new Error(`Invalid input type: ${typeof input}`)
     }
-  }
+  }) as Ms<Formatters, DefaultFormat>
+
+  return ms
+}
+
+export type {
+  DefaultFormatterRegistry,
+  Formatter as DurationFormatter,
+  EmptyFormatterOptions,
+  FormatterOptionsOf,
+  FormatterRegistry,
 }

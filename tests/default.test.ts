@@ -34,9 +34,11 @@ test("ms forwards formatter options", () => {
   assert.strictEqual(ms(1_500.5, { precision: 1 }), "1s 500.5ms")
 })
 
-test("ms ignores precision in formatters that do not read it", () => {
+test("ms rejects precision on formatters that do not declare it", () => {
+  assert.strictEqual(ms(5_445_000, { format: "iso" }), "PT1H30M45S")
+  // @ts-expect-error — iso has no precision
   assert.strictEqual(ms(5_445_000, { format: "iso", precision: 1 }), "PT1H30M45S")
-  assert.strictEqual(ms(123.5, { format: "number", precision: 1 }), "123.5")
+  assert.strictEqual(ms(123.5, { format: "number" }), "123.5")
 })
 
 test("ms throws for invalid precision", () => {
