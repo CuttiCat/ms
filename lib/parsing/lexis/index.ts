@@ -1,3 +1,3 @@
-export * from "./intervals.js"
-export * from "./tokenization.js"
-export * from "./types.js"
+export * from "./intervals.ts"
+export * from "./tokenization.ts"
+export * from "./types.ts"

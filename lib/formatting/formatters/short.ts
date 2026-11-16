@@ -1,5 +1,5 @@
 import type { FullyUndefinable } from "@cutticat/types"
-import { intervals } from "@/parsing/lexis/intervals.js"
+import { intervals } from "#/parsing/lexis/intervals.ts"
 
 /**
  * Options for {@link formatShort}.

@@ -6,8 +6,8 @@ import {
   formatLong,
   formatNumber,
   formatShort,
-} from "@/formatting/formatters/index.js"
-import { intervals } from "@/parsing/lexis/intervals.js"
+} from "#/formatting/formatters/index.ts"
+import { intervals } from "#/parsing/lexis/intervals.ts"
 
 test("all formats handle very large values", () => {
   const veryLarge = 10 * intervals.years.multiplier + 5 * intervals.months.multiplier

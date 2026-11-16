@@ -1,5 +1,5 @@
-export * from "./lexis/index.js"
-export * from "./syntax/index.js"
+export * from "./lexis/index.ts"
+export * from "./syntax/index.ts"
 
-export * from "./computation.js"
-export * from "./parsing.js"
+export * from "./computation.ts"
+export * from "./parsing.ts"

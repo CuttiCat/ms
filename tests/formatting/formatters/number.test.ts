@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { formatNumber } from "@/formatting/formatters/number.js"
+import { formatNumber } from "#/formatting/formatters/number.ts"
 
 test("formatNumber formats milliseconds as a numeric string", () => {
   assert.strictEqual(formatNumber(36_300_000), "36300000")

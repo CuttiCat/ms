@@ -1,4 +1,4 @@
-import { intervals } from "@/parsing/lexis/intervals.js"
+import { intervals } from "#/parsing/lexis/intervals.ts"
 
 /**
  * Formats milliseconds into a long string format.

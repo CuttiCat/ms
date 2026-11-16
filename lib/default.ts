@@ -1,4 +1,5 @@
-import { createMs } from "./factory.js"
+import { createMs, type Ms } from "./factory.ts"
+import type { DefaultFormatterRegistry } from "./formatting/types.ts"
 
 /**
  * Default function for working with time intervals.
@@ -49,4 +50,4 @@ import { createMs } from "./factory.js"
  * ms(123.5, { precision: 1 }) // "123.5ms"
  * ```
  */
-export const ms = createMs()
+export const ms: Ms<DefaultFormatterRegistry, "short"> = createMs()

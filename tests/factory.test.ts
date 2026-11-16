@@ -5,9 +5,9 @@ import {
   type EmptyFormatterOptions,
   type FormatterOptionsOf,
   type MsFormatOptions,
-} from "@/factory.js"
-import type { FormatShortOptions } from "@/formatting/formatters/short.js"
-import type { DefaultFormatterRegistry } from "@/formatting/types.js"
+} from "#/factory.ts"
+import type { FormatShortOptions } from "#/formatting/formatters/short.ts"
+import type { DefaultFormatterRegistry } from "#/formatting/types.ts"
 
 test("createMs creates default instance", () => {
   const customMs = createMs()

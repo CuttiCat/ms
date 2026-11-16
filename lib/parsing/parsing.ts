@@ -1,6 +1,6 @@
-import { tokenize } from "./lexis/tokenization.js"
-import { analyze } from "./syntax/analysis.js"
-import { compute } from "./computation.js"
+import { tokenize } from "./lexis/tokenization.ts"
+import { analyze } from "./syntax/analysis.ts"
+import { compute } from "./computation.ts"
 
 /**
  * Parses a string with time intervals and computes the result in milliseconds.

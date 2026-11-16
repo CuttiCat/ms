@@ -1,13 +1,13 @@
 import type { DeepReadonly, FullyUndefinable } from "@cutticat/types"
-import { defaultFormatterRegistry } from "./formatting/registry.js"
+import { defaultFormatterRegistry } from "./formatting/registry.ts"
 import type {
   DefaultFormatterRegistry,
   EmptyFormatterOptions,
   Formatter,
   FormatterOptionsOf,
   FormatterRegistry,
-} from "./formatting/types.js"
-import { parse } from "./parsing/parsing.js"
+} from "./formatting/types.ts"
+import { parse } from "./parsing/parsing.ts"
 
 // Types
 

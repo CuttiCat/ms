@@ -1,6 +1,6 @@
-import { intervals } from "./intervals.js"
-import { operators, type Operator } from "./operators.js"
-import type { Token, TokenLocation } from "./types.js"
+import { intervals } from "./intervals.ts"
+import { operators, type Operator } from "./operators.ts"
+import type { Token, TokenLocation } from "./types.ts"
 
 /**
  * Regular expression for parsing numbers.

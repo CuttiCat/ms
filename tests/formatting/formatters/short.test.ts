@@ -1,7 +1,7 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { formatShort } from "@/formatting/formatters/short.js"
-import { intervals } from "@/parsing/lexis/intervals.js"
+import { formatShort } from "#/formatting/formatters/short.ts"
+import { intervals } from "#/parsing/lexis/intervals.ts"
 
 test("formatShort formats basic intervals", () => {
   assert.strictEqual(formatShort(intervals.years.multiplier), "1y")

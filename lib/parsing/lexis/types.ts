@@ -1,4 +1,4 @@
-import type { Operator } from "./operators.js"
+import type { Operator } from "./operators.ts"
 
 /**
  * Token location in the source string.

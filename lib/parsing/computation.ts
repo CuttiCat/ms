@@ -1,5 +1,5 @@
 import type { DeepReadonly } from "@cutticat/types"
-import type { Node } from "./syntax/types.js"
+import type { Node } from "./syntax/types.ts"
 
 /**
  * Evaluates an AST (abstract syntax tree) value in milliseconds.

@@ -1,9 +1,9 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { intervals } from "@/parsing/lexis/intervals.js"
-import { tokenize } from "@/parsing/lexis/tokenization.js"
-import type { Token } from "@/parsing/lexis/types.js"
-import { analyze } from "@/parsing/syntax/analysis.js"
+import { intervals } from "#/parsing/lexis/intervals.ts"
+import { tokenize } from "#/parsing/lexis/tokenization.ts"
+import type { Token } from "#/parsing/lexis/types.ts"
+import { analyze } from "#/parsing/syntax/analysis.ts"
 
 test("analyze returns zero duration for empty tokens", () => {
   assert.deepStrictEqual(analyze([]), { type: "duration", value: 0 })

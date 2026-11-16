@@ -1,7 +1,7 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { ms } from "@/default.js"
-import { intervals } from "@/parsing/lexis/intervals.js"
+import { ms } from "#/default.ts"
+import { intervals } from "#/parsing/lexis/intervals.ts"
 
 test("ms parses string input", () => {
   assert.strictEqual(ms("10h + 5min"), 36_300_000)

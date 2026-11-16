@@ -31,7 +31,12 @@ export type Interval = {
  * intervals.minutes.names // ["m", "min", "mins", "minute", "minutes"]
  * ```
  */
-export const intervals = {
+export const intervals: Readonly<
+  Record<
+    "years" | "months" | "weeks" | "days" | "hours" | "minutes" | "seconds" | "milliseconds",
+    DeepReadonly<Interval>
+  >
+> = {
   /**
    * Years.
    * Multiplier: 365 days = 31_536_000_000 ms

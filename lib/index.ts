@@ -3,5 +3,5 @@
  *
  * @packageDocumentation
  */
-export * from "./default.js"
-export * from "./factory.js"
+export * from "./default.ts"
+export * from "./factory.ts"

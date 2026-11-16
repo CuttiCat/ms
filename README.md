@@ -148,6 +148,6 @@ Full API documentation is in JSDoc. Use IDE autocomplete to browse it.
 
 ## Requirements
 
-- Node.js >= 22.18.0
-- pnpm >= 10.17.0
+- Node.js >= 24.14.0
+- pnpm >= 12.21.0
 - TypeScript >= 5.9.0

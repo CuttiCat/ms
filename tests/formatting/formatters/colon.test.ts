@@ -1,7 +1,7 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { formatColon } from "@/formatting/formatters/colon.js"
-import { intervals } from "@/parsing/lexis/intervals.js"
+import { formatColon } from "#/formatting/formatters/colon.ts"
+import { intervals } from "#/parsing/lexis/intervals.ts"
 
 test("formatColon formats minutes and seconds", () => {
   assert.strictEqual(formatColon(630_000), "10:30")

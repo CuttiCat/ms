@@ -48,4 +48,4 @@ export type FormatterRegistry<T extends string = string> = Record<T, Formatter>
  * Inferred type of the default formatter registry, including each formatter's
  * option parameter.
  */
-export type DefaultFormatterRegistry = typeof import("./registry.js").defaultFormatterRegistry
+export type DefaultFormatterRegistry = typeof import("./registry.ts").defaultFormatterRegistry

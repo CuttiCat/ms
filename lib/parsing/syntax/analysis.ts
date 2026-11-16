@@ -1,6 +1,6 @@
 import type { DeepReadonly } from "@cutticat/types"
-import type { Token } from "../lexis/types.js"
-import type { DurationNode, ExprNode, Node } from "./types.js"
+import type { Token } from "../lexis/types.ts"
+import type { DurationNode, ExprNode, Node } from "./types.ts"
 
 /**
  * Parser for converting a token sequence into an AST (abstract syntax tree).
@@ -19,8 +19,8 @@ import type { DurationNode, ExprNode, Node } from "./types.js"
  *
  * @example
  * ```typescript
- * import { tokenize } from "../lexis/tokenization.js"
- * import { analyze } from "./analysis.js"
+ * import { tokenize } from "../lexis/tokenization.ts"
+ * import { analyze } from "./analysis.ts"
  *
  * // "10h + 5min"
  * const tokens1 = tokenize("10h + 5min")
