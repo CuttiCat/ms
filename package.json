@@ -4,7 +4,7 @@
     "access": "public"
   },
   "version": "1.2.0",
-  "description": "CuttiCat library for parsing and formatting durations",
+  "description": "Parse and format durations: an extended, typed alternative to ms",
   "author": "Maksim Victorovich Fomin",
   "repository": {
     "type": "git",
