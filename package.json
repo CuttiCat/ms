@@ -4,7 +4,7 @@
     "access": "public"
   },
   "version": "1.2.0",
-  "description": "Parse and format durations: an extended, typed alternative to ms",
+  "description": "Parse and format durations: an extended, typed alternative to vercel/ms",
   "author": "Maksim Victorovich Fomin",
   "repository": {
     "type": "git",
