@@ -3,7 +3,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Parse and format durations: an extended, typed alternative to vercel/ms",
   "author": "Maksim Victorovich Fomin",
   "repository": {
@@ -43,7 +43,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@cutticat/types": "^1.7.2"
+    "@cutticat/types": "^2.3.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",
