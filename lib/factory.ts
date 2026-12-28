@@ -221,8 +221,8 @@ export function createMs<
 
 export type {
   DefaultFormatterRegistry,
-  Formatter as DurationFormatter,
   EmptyFormatterOptions,
+  Formatter as DurationFormatter,
   FormatterOptionsOf,
   FormatterRegistry,
 }

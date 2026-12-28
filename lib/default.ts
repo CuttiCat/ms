@@ -1,5 +1,5 @@
-import { createMs, type Ms } from "./factory.ts"
 import type { DefaultFormatterRegistry } from "./formatting/types.ts"
+import { createMs, type Ms } from "./factory.ts"
 
 /**
  * Default function for working with time intervals.

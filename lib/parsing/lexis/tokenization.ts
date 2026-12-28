@@ -1,5 +1,5 @@
 import { intervals } from "./intervals.ts"
-import { operators, type Operator } from "./operators.ts"
+import { type Operator, operators } from "./operators.ts"
 import type { Token, TokenLocation } from "./types.ts"
 
 /**

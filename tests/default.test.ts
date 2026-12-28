@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import { ms } from "#/default.ts"
 import { intervals } from "#/parsing/lexis/intervals.ts"
